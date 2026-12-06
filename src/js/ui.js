@@ -100,12 +100,13 @@ export function wash({ color = '#FFF6D6', opacity = 0.75, seed = 2, cls = '' } =
   n.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none">
     <defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="${seed}"/>
-      <feDisplacementMap in="SourceGraphic" scale="9"/>
-      <feGaussianBlur stdDeviation="1.6"/>
+      <feDisplacementMap in="SourceGraphic" scale="12"/>
+      <feGaussianBlur stdDeviation="0.9"/>
     </filter></defs>
     <g filter="url(#${id})" opacity="${opacity}">
-      <path d="${blob()}" fill="${color}"/>
-      <path d="${blob()}" fill="${color}" opacity="0.6" transform="translate(4 3) scale(0.94)"/>
+      <path d="${blob()}" fill="${color}" opacity="0.55"/>
+      <path d="${blob()}" fill="${color}" opacity="0.5" transform="translate(5 4) scale(0.9)"/>
+      <path d="${blob()}" fill="none" stroke="#E9B43A" stroke-width="0.8" opacity="0.35"/>
     </g>
   </svg>`;
   return n;
