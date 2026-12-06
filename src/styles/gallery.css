@@ -132,3 +132,8 @@
 .g-film-screen.is-loaded .ph { display: none; }
 .g-video { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; background: #1E1208; }
 .g-film .g-caption { padding: 0.55rem 0.2rem 0; }
+
+/* no caption: keep the classic polaroid bottom edge */
+.g-caption:empty { padding: 0 0 1.4rem; }
+.g-film .g-caption:empty { display: none; }
+.g-section[hidden] { display: none; }

@@ -13,7 +13,11 @@ const ICONS = {
 
 export function buildNav(content) {
   const B = content.birthday || {};
-  const items = content.nav || [];
+  const items = content.nav?.length ? content.nav : [
+    { route: 'home', label: 'Home', short: 'Home' }, { route: 'places', label: 'Our Places', short: 'Places' },
+    { route: 'gallery', label: 'Gallery', short: 'Gallery' }, { route: 'reasons', label: 'Reasons', short: 'Reasons' },
+    { route: 'letters', label: 'Letters', short: 'Letters' }, { route: 'gift', label: 'Your Gift', short: 'Gift' },
+  ];
 
   document.querySelector('.logo-sprig').innerHTML = logoSprigSVG();
   document.getElementById('logo-text').textContent = `${B.nickname || content.names?.her || ''}${B.logoSuffix || "'s Birthday ♡"}`;

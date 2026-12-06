@@ -7,19 +7,17 @@
   },
 
   "names": {
-    "her": "Her Name",
-    "me": "My Name",
-    "_todo": "TODO: replace 'Her Name' and 'My Name' with your real names"
+    "her": "Riya Sharma",
+    "me": "Ahilan Bhattacharya"
   },
 
   "birthday": {
-    "nickname": "Her Nickname",
+    "nickname": "Riya",
     "logoSuffix": "'s Birthday ♡",
     "heading": "Happy Birthday",
     "happyWord": "HAPPY",
     "age": 20,
-    "scrollHint": "scroll",
-    "_todo": "TODO: set 'nickname' (shown in the header logo as \"<nickname>'s Birthday ♡\"). 'age' is the big number on the Home page."
+    "scrollHint": "scroll"
   },
 
   "intro": {
@@ -40,8 +38,7 @@
   "hero": {
     "heroPhoto": "photos/hero/her.jpg",
     "heroPhotoPosition": "50% 30%",
-    "heroPhotoAlt": "the birthday girl",
-    "_todo_heroPhoto": "heroPhotoPosition is the CSS object-position for her photo: \"50% 30%\" keeps the upper-middle (her face) in frame. Adjust if the crop cuts her off.",
+    "heroPhotoAlt": "Riya",
     "kicker": "a little storybook of us",
     "photo": "photos/hero/us.jpg",
     "photoAlt": "the two of us",
@@ -53,21 +50,20 @@
   "together": {
     "chapter": "chapter one",
     "title": "Since the day it all began",
-    "start": "2024-02-14T19:30:00+05:30",
-    "_todo": "TODO: set 'start' to the date & time you got together (IST, keep +05:30)",
+    "start": "2025-03-25T19:35:00+05:30",
+    "_todo": "25th March, 2025, 7:35 PM IST",
     "note": "and counting, every single second",
     "countdown": {
-      "date": "2027-02-14T19:30:00+05:30",
+      "date": "2026-12-07T19:30:00+05:30",
       "label": "until our next date",
-      "doneLabel": "it's today! ♡",
-      "_todo": "TODO: set countdown 'date' (IST) and its 'label' to your next plan"
+      "doneLabel": "it's today! ♡"
     }
   },
 
   "places": {
     "chapter": "chapter two",
     "title": "Our Places",
-    "intro": "every pin is a little piece of us",
+    "intro": "every pin is a cute momment for me and my girlieeeeee",
     "annotation": "tap a pin ↓",
     "center": [22.5, 79.0],
     "zoom": 5,
@@ -75,12 +71,29 @@
       {
         "id": "first-date",
         "title": "First Date",
-        "date": "2024-02-14",
-        "lat": 28.6129,
-        "lng": 77.2295,
-        "memory": "TODO: write a little memory of this place. What you wore, what you ate, what you laughed about.",
-        "photo": "photos/places/first-date.jpg",
-        "_todo": "TODO: replace lat/lng with the real spot (open the site with ?pinmode=1 and click the map to copy coordinates). Add more places by copying this block; use photos/places/place-2.jpg, place-3.jpg ..."
+        "date": "2025-05-11",
+        "lat": 25.613824,
+        "lng": 85.114754,
+        "memory": "yaad apan dono pehli baar mile the bohooottt din baad yaha peeee - 11th May, 2025",
+        "photo": "photos/places/first-date.jpg"
+      },
+      {
+        "id": "Ahilan Birthday",
+        "title": "Ahilan Birthday",
+        "date": "2025-06-13",
+        "lat": 25.628813,
+        "lng": 85.108048,
+        "memory": "Mera bday ka dinnnn, one offf the besttt days of my lifeeee",
+        "photo": "photos/places/bday.jpg"
+      },
+      {
+        "id": "Mueseum Dayyy",
+        "title": "Mueseum Dayyy",
+        "date": "2025-07-15",
+        "lat": 25.638813,
+        "lng": 85.118048,
+        "memory": "Jane ke pehle ka last din😭",
+        "photo": "photos/places/mueseum.jpg"
       }
     ]
   },
@@ -91,20 +104,16 @@
     "intro": "a whole jar of them, and I'm still counting",
     "tapHint": "tap the jar",
     "jarLabel": "reasons I love you",
-    "allReadText": "that's every note in the jar… for now. tap to start again ♡",
+    "allReadText": "that's every note in the jar… for now. tap to start again",
     "items": [
-      "TODO: reason #1 (something only you would notice about her)",
-      "TODO: reason #2 (the way she laughs at…)",
-      "TODO: reason #3 (a tiny habit of hers you adore)",
-      "TODO: reason #4 (how she makes you feel)",
-      "TODO: reason #5 (a memory that made you fall harder)",
-      "TODO: reason #6 (something she taught you)",
-      "TODO: reason #7 (her silliest quality)",
-      "TODO: reason #8 (what you love about her mind)",
-      "TODO: reason #9 (something about her kindness)",
-      "TODO: reason #10 (the reason that's hardest to put into words)",
-      "TODO: reason #11",
-      "TODO: reason #12"
+      "reason #1 -- > You have always been by my side whenever i was in need for youu, october septmeber 2024 toh bhul hi ni skta😌",
+      "reason #2 ---> yaaad hai i was saying you have a unique laugh style",
+      "reason #3 ---> your clumsiness babe😆",
+      "reason #4 ---> meko toh butterflies aajate hai aapko dekhte hi ji",
+      "reason #5 ---> your smile is the most beautiful thing in this world",
+      "reason #6 ---> your eye color is theeemosstt beautiful thing in this world",
+      "reason #7 ---> last but not least 7th ko bday toh 7 reason,, tere sath meri vibe sabse zyada match hoti hai and kisi se ni hoti itni, 10th se same hai, 7th tk toh dushman the boss, but ab toh lovers loveydovery cutiepatotieeee ",
+      "reason #8 ---> aap meko kinderjoy gift krte 😭"
     ]
   },
 
@@ -116,25 +125,25 @@
       {
         "label": "open when you're sad",
         "title": "My love,",
-        "body": "TODO: write this letter. Line breaks you add here (\\n) show up as new lines.\n\nTake your time with it.",
+        "body": "Hamesha sad ni hone hota hai, life me problems aayegi but i am always by your sideee remeber this",
         "signoff": "always yours"
       },
       {
         "label": "open when you miss me",
         "title": "Hey you,",
-        "body": "TODO: write this letter.",
+        "body": "I miss you toooo😭 ---roi roi---",
         "signoff": "missing you too"
       },
       {
         "label": "open when you can't sleep",
-        "title": "Sleepyhead,",
-        "body": "TODO: write this letter.",
-        "signoff": "goodnight ♡"
+        "title": "kumbhkarni,",
+        "body": "tu toh kahi pe bhi sojata hai, toh zyada stress mat lijiye and sojao miss riya sharma",
+        "signoff": "gunnaaiii"
       },
       {
         "label": "open when you need a laugh",
         "title": "Okay listen,",
-        "body": "TODO: write this letter.",
+        "body": "apka idiotic insan",
         "signoff": "your favourite idiot"
       }
     ]
@@ -144,27 +153,23 @@
     "chapter": "a little album",
     "title": "Gallery",
     "intro": "the moments I keep replaying",
-
     "photosKicker": "photos",
     "photosTitle": "Little Snapshots",
-    "_todo_photos": "TODO: write a caption for each photo. Photos live in public/photos/gallery/ (1.jpg … 5.jpg). Add more by adding entries.",
     "photos": [
-      { "photo": "photos/gallery/1.jpg", "caption": "TODO: caption" },
-      { "photo": "photos/gallery/2.jpg", "caption": "TODO: caption" },
-      { "photo": "photos/gallery/3.jpg", "caption": "TODO: caption" },
-      { "photo": "photos/gallery/4.jpg", "caption": "TODO: caption" },
-      { "photo": "photos/gallery/5.jpg", "caption": "TODO: caption" }
+      { "photo": "photos/gallery/1.jpg", "caption": "" },
+      { "photo": "photos/gallery/2.jpg", "caption": "" },
+      { "photo": "photos/gallery/3.jpg", "caption": "" },
+      { "photo": "photos/gallery/4.jpg", "caption": "" },
+      { "photo": "photos/gallery/5.jpg", "caption": "" }
     ],
-
     "videosKicker": "videos",
     "videosTitle": "Moving Moments",
     "videosIntro": "press play ♡",
-    "_todo_videos": "TODO: put 4 videos in public/videos/ named 1.mp4, 2.mp4, 3.mp4, 4.mp4 (MP4, under ~25 MB each) and caption them. 'poster' is optional: a still image shown before play, e.g. videos/1.jpg.",
     "videos": [
-      { "src": "videos/1.mp4", "poster": "", "caption": "TODO: caption" },
-      { "src": "videos/2.mp4", "poster": "", "caption": "TODO: caption" },
-      { "src": "videos/3.mp4", "poster": "", "caption": "TODO: caption" },
-      { "src": "videos/4.mp4", "poster": "", "caption": "TODO: caption" }
+      { "src": "videos/1.mp4", "poster": "", "caption": "" },
+      { "src": "videos/2.mp4", "poster": "", "caption": "" },
+      { "src": "videos/3.mp4", "poster": "", "caption": "" },
+      { "src": "videos/4.mp4", "poster": "", "caption": "" }
     ]
   },
 
@@ -175,9 +180,9 @@
   },
 
   "footer": {
-    "kicker": "the last page (for now)",
-    "message": "TODO: your handwritten note to her. This is the last thing she reads, so make it count.",
+    "kicker": "gifts mene bhej diye🥹",
+    "message": "The Best thing ever happened to me!! <3",
     "signature": "yours, always",
-    "madeWith": "made by hand, with love and a lot of amaltas"
+    "madeWith": "made by hand, with love and a lot of rasmalai, ice-cream, chocolates"
   }
 }

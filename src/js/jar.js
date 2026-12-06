@@ -102,7 +102,10 @@ export function initJar(content) {
 
   const notesToHide = (n) => Math.round((n / items.length) * visibleNotes);
 
-  function showCard(text, finished) {
+  // "reason #3 ---> text" → "text" (the card shows its own number)
+  const clean = (t) => String(t).replace(/^\s*reason\s*#?\s*\d+\s*[-–—=>:.)\s]*/i, '').trim() || String(t);
+
+  function showCard(text, number) {
     const reduce = reducedMotion();
     const card = el('div', 'reason-card');
     card.innerHTML = `
@@ -112,11 +115,15 @@ export function initJar(content) {
         <div class="rc-back"></div>
       </div>`;
     card.querySelectorAll('.rc-inner').forEach((n) => {
-      const num = el('span', 'rc-num hand', finished ? '♡' : `no. ${shown}`);
-      n.append(num, el('p', 'rc-text hand', text));
+      const num = el('span', 'rc-num hand', `no. ${number}`);
+      n.append(num, el('p', 'rc-text hand', clean(text)));
     });
     card.append(washi('leaf', 'top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);width:84px;height:24px;z-index:6'));
     slot.replaceChildren(card);
+    // grow the card to fit long reasons (both halves must share one height for the fold)
+    const p = card.querySelector('.rc-text');
+    const need = Math.ceil(p.getBoundingClientRect().height + 78);
+    card.style.setProperty('--h', `${Math.max(210, need)}px`);
     const reveal = () => {
       const r = card.getBoundingClientRect();
       if (r.bottom > window.innerHeight - 12 || r.top < 0) card.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
@@ -153,7 +160,7 @@ export function initJar(content) {
     const idx = bag.shift();
     shown++;
     noteEls.slice(0, notesToHide(shown)).forEach((n) => n.classList.add('is-gone'));
-    await showCard(items[idx]);
+    await showCard(items[idx], idx + 1);
     setCount();
     if (bag.length === 0) {
       countEl.textContent = R.allReadText || 'all read ♡';

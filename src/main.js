@@ -166,7 +166,8 @@ const enterPage = (route) => {
 };
 
 /* ───────── router ───────── */
-const routes = (content.nav || []).map((n) => n.route);
+const DEFAULT_ROUTES = ['home', 'places', 'gallery', 'reasons', 'letters', 'gift'];
+const routes = (content.nav?.length ? content.nav.map((n) => n.route) : DEFAULT_ROUTES).filter((r) => document.querySelector(`[data-page="${r}"]`));
 let siteReady = false;
 const router = createRouter({
   routes,

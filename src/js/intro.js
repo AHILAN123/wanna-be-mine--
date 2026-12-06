@@ -4,8 +4,6 @@ import { reducedMotion } from './ui.js';
 import { burst } from './confetti.js';
 import { garlandSVG } from './amaltas.js';
 
-const KEY = 'amaltas-bday-gift-opened';
-
 const BOX = `
 <svg class="gift-svg" viewBox="0 0 260 270" aria-hidden="true" focusable="false">
   <defs>
@@ -42,15 +40,9 @@ const BOX = `
   </g>
 </svg>`;
 
+/** The gift box greets her every time the link is opened (phone or laptop). ?shot skips it for screenshots. */
 export function needsIntro() {
-  const q = new URLSearchParams(location.search);
-  if (q.has('shot')) return false;
-  if (q.has('intro')) return true;
-  try {
-    return !localStorage.getItem(KEY);
-  } catch {
-    return false;
-  }
+  return !new URLSearchParams(location.search).has('shot');
 }
 
 /** Shows the gift box; resolves once it has been opened and faded away. */
@@ -83,7 +75,6 @@ export function runIntro(content) {
 
   return new Promise((resolve) => {
     const finish = () => {
-      try { localStorage.setItem(KEY, '1'); } catch { /* private mode */ }
       host.hidden = true;
       host.innerHTML = '';
       document.body.classList.remove('intro-active');
