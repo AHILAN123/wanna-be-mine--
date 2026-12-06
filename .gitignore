@@ -6,3 +6,4 @@ dist/
 reference/
 # screenshots taken while designing
 screenshots/
+.playwright-mcp/
