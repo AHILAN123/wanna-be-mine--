@@ -1,0 +1,202 @@
+/* ───────── OPEN-WHEN LETTERS ───────── */
+.envelopes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(5rem, 12vw, 6rem) clamp(1rem, 4vw, 2.6rem);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.6rem 0 3rem;
+}
+@media (min-width: 900px) {
+  .envelopes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.envelope {
+  --w: 100%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.42;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  perspective: 700px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.45s var(--ease-paper);
+  filter: drop-shadow(0 12px 14px rgba(110, 60, 0, 0.22)) drop-shadow(0 1px 2px rgba(110, 60, 0, 0.2));
+  -webkit-tap-highlight-color: transparent;
+}
+.envelope:hover, .envelope:focus-visible { transform: rotate(0deg) translateY(-6px); }
+
+.env-back, .env-pocket, .env-flap, .env-letter { position: absolute; display: block; }
+
+.env-back {
+  inset: 0;
+  background: color-mix(in srgb, var(--tint) 88%, #9C5B0B);
+  border-radius: 3px;
+}
+.env-letter {
+  left: 7%;
+  right: 7%;
+  top: 8%;
+  height: 84%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, rgba(160, 100, 20, 0.18) 9px 10px),
+    #FFFBEA;
+  border-radius: 2px;
+  z-index: 1;
+}
+.env-letter-lines {
+  position: absolute;
+  top: 14%;
+  left: 12%;
+  width: 46%;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(94, 59, 28, 0.35);
+}
+.env-pocket {
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(to top right, color-mix(in srgb, var(--tint) 92%, #8A4E0B) 49.6%, transparent 50%) left / 50.5% 100% no-repeat,
+    linear-gradient(to top left, color-mix(in srgb, var(--tint) 92%, #8A4E0B) 49.6%, transparent 50%) right / 50.5% 100% no-repeat,
+    var(--tint);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 3px;
+}
+.env-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--fibres);
+  background-size: 200px;
+  opacity: 0.35;
+}
+.env-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  z-index: 3;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.env-flap-in {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 85%, #fff), color-mix(in srgb, var(--tint) 90%, #B27A10));
+  clip-path: polygon(0 0, 100% 0, 52% 98%, 48% 98%);
+}
+.envelope.is-open .env-flap { z-index: 0; }
+
+.env-seal {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 58%;
+  width: clamp(38px, 11vw, 54px);
+  height: clamp(38px, 11vw, 54px);
+  margin: calc(clamp(38px, 11vw, 54px) / -2) 0 0 calc(clamp(38px, 11vw, 54px) / -2);
+  filter: drop-shadow(0 2px 2px rgba(80, 30, 0, 0.35));
+}
+.seal-svg { width: 100%; height: 100%; display: block; }
+
+.env-label {
+  /* handwritten caption under each envelope */
+  position: absolute;
+  z-index: 4;
+  left: -4%;
+  right: -4%;
+  top: calc(100% + 0.7rem);
+  font-size: clamp(1.25rem, 4.6vw, 1.5rem);
+  line-height: 1.05;
+  text-align: center;
+  color: var(--ink);
+  transform: rotate(-2deg);
+}
+.envelope.was-opened::after {
+  content: "read ♡";
+  position: absolute;
+  top: -1.5rem;
+  right: 0.2rem;
+  font-family: var(--hand);
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  transform: rotate(6deg);
+}
+
+/* ───── the letter itself ───── */
+.letter-modal {
+  margin: auto; /* Tailwind preflight zeroes the UA margin that centres <dialog> */
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(94vw, 620px);
+  width: 100%;
+  max-height: 88svh;
+  overflow: visible;
+}
+.letter-modal::backdrop {
+  background: radial-gradient(circle at 50% 40%, rgba(80, 45, 5, 0.35), rgba(50, 25, 0, 0.65));
+  backdrop-filter: blur(3px);
+}
+.letter-paper {
+  position: relative;
+  max-height: 88svh;
+  overflow-y: auto;
+  padding: clamp(2.2rem, 6vw, 3.4rem) clamp(1.5rem, 6vw, 3.2rem) 2.6rem;
+  color: var(--ink);
+  background:
+    radial-gradient(40% 30% at 88% 12%, rgba(214, 160, 60, 0.18), transparent 70%),
+    radial-gradient(30% 25% at 10% 92%, rgba(214, 160, 60, 0.16), transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 35px, rgba(150, 95, 20, 0.16) 35px 36px),
+    #FFF9E4;
+  background-attachment: local;
+  transform: rotate(-0.6deg);
+  overscroll-behavior: contain;
+}
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--fibres), var(--grain);
+  background-size: 300px, 220px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.letter-paper::after {
+  /* a pale red margin line, like real letter paper */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(1rem, 4.2vw, 2.2rem);
+  width: 1.5px;
+  background: rgba(200, 90, 50, 0.28);
+  pointer-events: none;
+}
+.letter-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  margin: -0.8rem -0.4rem 0 0.6rem;
+  border: 0;
+  background: #FFE27A;
+  color: var(--ink);
+  font-size: 1.2rem;
+  padding: 0.1rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 2px 0 rgba(94, 59, 28, 0.35);
+}
+.letter-label { margin: 0; font-size: 1.25rem; color: #A2620C; position: relative; }
+.letter-title { font-size: clamp(2.6rem, 9vw, 3.6rem); margin: 0.35rem 0 0.6rem; position: relative; }
+.letter-body { position: relative; font-size: clamp(1.4rem, 4.8vw, 1.6rem); line-height: 36px; }
+.letter-body p { margin: 0 0 36px; }
+.letter-photo { width: 62%; aspect-ratio: 4/3; margin: 0.5rem auto 1.5rem; overflow: visible; transform: rotate(2deg); box-shadow: 0 8px 14px rgba(90, 50, 0, 0.2); }
+.letter-signoff { position: relative; text-align: right; font-size: 1.5rem; margin: 0; line-height: 1.2; }
+.letter-name { font-size: 2.8rem; display: inline-block; margin-top: 0.3rem; }
