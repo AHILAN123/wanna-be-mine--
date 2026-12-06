@@ -26,8 +26,9 @@
     "artist": "The Ronettes",
     "youtubeId": "jSPpbOGnFgk",
     "fallbackIds": ["QBDem6bffyo"],
-    "start": 0,
-    "playSeconds": 35,
+    "start": 32,
+    "end": 49,
+    "_note": "start / end are seconds into the song (0:32 → 0:49). It fades in at start and fades out just before end.",
     "note": "press play anytime ♪",
     "tapToPlay": "tap to play our song ♪"
   },

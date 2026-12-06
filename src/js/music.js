@@ -1,7 +1,7 @@
 // "Our song": Be My Baby, streamed from the official YouTube upload (nothing copied into the repo).
 // - the YouTube player is loaded quietly while she looks at the gift box
 // - tapping the gift box starts it (that tap is what lets phones play sound)
-// - it plays ~35 s while she's on Home, then fades out; leaving Home fades it out early
+// - it plays the clip from song.start to song.end (0:32 → 0:49), then fades out; leaving Home fades it out early
 // - the player stays visible in an "our song" card on Home (YouTube requires a visible player ≥ 200×200)
 // - a little vinyl button lets her play / pause any time; if a phone blocks autoplay it pulses "tap to play"
 
@@ -42,7 +42,10 @@ export function initSong(content) {
 
   const ids = [S.youtubeId, ...(S.fallbackIds || [])];
   let idIndex = 0;
-  const limitMs = (S.playSeconds ?? 35) * 1000;
+  // the clip: from `start` to `end` seconds into the song (e.g. 0:32 → 0:49)
+  const startAt = Number(S.start) || 0;
+  const endAt = Number(S.end) || startAt + (Number(S.playSeconds) || 35);
+  const FADE_OUT = 1.6; // seconds — begins this long before `end`, so the music is silent right at `end`
 
   // ── the card on Home
   host.querySelector('.song-kicker').textContent = S.kicker || 'our song';
@@ -61,11 +64,10 @@ export function initSong(content) {
 
   let player = null;
   let ready = false;
-  let wantAuto = false; // started by the gift tap → apply the 35 s limit
+  let wantAuto = false; // started by the gift tap
   let auto = false;
   let onHome = true;
-  let playedMs = 0;
-  let lastTick = 0;
+  let fading = false;
   let fadeTimer = 0;
   let blockedCheck = 0;
 
@@ -97,11 +99,12 @@ export function initSong(content) {
     auto = isAuto;
     if (!ready) { wantAuto = isAuto; return; }
     clearInterval(fadeTimer);
+    fading = false;
     player.setVolume(0);
     player.unMute();
+    player.seekTo(startAt, true); // every play starts the clip from the top
     player.playVideo(); // inside the tap → allowed on most phones
-    fadeTo(85, 1500);
-    lastTick = performance.now();
+    fadeTo(85, 1200);
     clearTimeout(blockedCheck);
     // some phones (mostly iPhone Safari) still refuse: then invite one more tap
     blockedCheck = setTimeout(() => {
@@ -116,20 +119,18 @@ export function initSong(content) {
     auto = false;
     wantAuto = false;
     if (!ready) return;
-    fadeTo(0, ms, () => player.pauseVideo());
+    fading = true;
+    fadeTo(0, ms, () => {
+      player.pauseVideo();
+      fading = false;
+    });
   };
 
-  // count time on Home while the auto-start is playing; fade out at the limit
+  // stop at `end`: start fading a moment before so the music is silent exactly at `end`
   setInterval(() => {
-    const now = performance.now();
-    const dt = now - lastTick;
-    lastTick = now;
-    if (auto && onHome && isPlaying()) {
-      playedMs += dt;
-      if (playedMs >= limitMs - 3000) stop(3000);
-    }
+    if (!fading && isPlaying() && player.getCurrentTime() >= endAt - FADE_OUT) stop(FADE_OUT * 1000);
     setUI();
-  }, 250);
+  }, 200);
 
   btn.addEventListener('click', () => {
     if (isPlaying()) stop(800);
@@ -144,10 +145,11 @@ export function initSong(content) {
       videoId: ids[idIndex],
       width: '100%',
       height: '100%',
-      playerVars: { start: S.start || 0, playsinline: 1, rel: 0, modestbranding: 1, fs: 0, iv_load_policy: 3, disablekb: 1, origin: location.origin },
+      playerVars: { start: startAt, playsinline: 1, rel: 0, modestbranding: 1, fs: 0, iv_load_policy: 3, disablekb: 1, origin: location.origin },
       events: {
         onReady: () => {
           ready = true;
+          if (new URLSearchParams(location.search).has('debugsong')) window.__songPlayer = player; // for testing only
           player.setVolume(0);
           if (wantAuto) play(true);
         },
@@ -156,7 +158,7 @@ export function initSong(content) {
           // 101/150: this upload can't be embedded here → try the next official upload
           if ((e.data === 101 || e.data === 150 || e.data === 100) && idIndex < ids.length - 1) {
             idIndex++;
-            player.loadVideoById({ videoId: ids[idIndex], startSeconds: S.start || 0 });
+            player.loadVideoById({ videoId: ids[idIndex], startSeconds: startAt });
             if (!wantAuto && !auto) player.pauseVideo();
           }
         },
