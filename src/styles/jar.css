@@ -1,0 +1,109 @@
+/* ───────── REASONS JAR ───────── */
+.chapter-reasons { text-align: center; }
+
+.jar-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.jar-btn {
+  position: relative;
+  width: min(64vw, 330px);
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-paper);
+  filter: drop-shadow(0 10px 14px rgba(110, 60, 0, 0.18));
+  -webkit-tap-highlight-color: transparent;
+}
+.jar-btn:hover { transform: translateY(-4px) rotate(-1.5deg); }
+.jar-btn:active { transform: scale(0.98); }
+.jar-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.jar-note { transition: opacity 0.5s ease, transform 0.5s var(--ease-paper); }
+.jar-note.is-gone { opacity: 0; }
+.jar-tag { transform-box: fill-box; }
+
+.annot-jar {
+  position: absolute;
+  top: 18%;
+  left: calc(50% - min(64vw, 330px) / 2 - 1rem);
+  transform: translateX(-100%) rotate(-8deg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.annot-jar .doodle-wrap { width: 70px; height: 44px; transform: rotate(10deg); }
+
+.jar-count { font-size: 1.35rem; color: var(--ink-soft); margin: -0.4rem 0 0; min-height: 1.6em; }
+.reason-slot:empty { display: none; }
+
+/* reason card: a folded note that unfolds (split-flap) */
+.reason-slot {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+.reason-card {
+  --h: 210px;
+  position: relative;
+  width: min(88vw, 380px);
+  height: var(--h);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 14px 18px rgba(110, 60, 0, 0.25));
+}
+.rc-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  transform-style: preserve-3d;
+}
+.rc-top { top: 0; transform-origin: 50% 100%; z-index: 2; }
+.rc-bottom { bottom: 0; }
+.rc-face, .rc-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rc-face { background: #FFF4C6; }
+.rc-bottom .rc-face { box-shadow: inset 0 8px 10px -8px rgba(140, 80, 0, 0.35); }
+.rc-back {
+  transform: rotateX(180deg);
+  background:
+    repeating-linear-gradient(0deg, rgba(196, 134, 10, 0.12) 0 1px, transparent 1px 12px),
+    #F9D664;
+}
+.rc-inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--h);
+  display: grid;
+  place-content: center;
+  padding: 1.2rem 1.6rem;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(160, 100, 20, 0.16) 27px 28px),
+    linear-gradient(180deg, #FFF8D8, #FFEFB2);
+}
+.rc-top .rc-inner { top: 0; }
+.rc-bottom .rc-inner { top: calc(var(--h) / -2); }
+.rc-num { position: absolute; top: 0.5rem; left: 0.9rem; font-size: 1.1rem; color: #A2620C; }
+.rc-text {
+  margin: 0;
+  font-size: clamp(1.5rem, 5.6vw, 1.85rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .annot-jar { left: auto; right: 0.2rem; top: -0.5rem; transform: rotate(6deg); }
+  .annot-jar .doodle-wrap { transform: rotate(80deg) scaleX(-1); width: 52px; height: 36px; }
+}
