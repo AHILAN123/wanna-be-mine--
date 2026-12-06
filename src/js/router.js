@@ -61,13 +61,13 @@ export function createRouter({ routes, fallback = 'home', onLeave, onEnter, onSh
       // a band of drifting amaltas sweeps across while the page turns
       const tl = gsap.timeline();
       tl.set(band.parentElement, { autoAlpha: 1 })
-        .fromTo(band, { xPercent: -105 }, { xPercent: 105, duration: 0.62, ease: 'power2.inOut' }, 0)
-        .to(from, { opacity: 0, x: -24, rotateY: 6, transformPerspective: 1400, transformOrigin: '0% 50%', duration: 0.24, ease: 'power2.in' }, 0)
+        .fromTo(band, { xPercent: -105 }, { xPercent: 105, duration: 0.45, ease: 'power2.inOut' }, 0)
+        .to(from, { opacity: 0, x: -24, rotateY: 6, transformPerspective: 1400, transformOrigin: '0% 50%', duration: 0.13, ease: 'power2.in' }, 0)
         .add(() => {
           gsap.set(from, { clearProps: 'all' });
           swap();
-        }, 0.26)
-        .fromTo(to, { opacity: 0, x: 26, rotateY: -6, transformPerspective: 1400, transformOrigin: '100% 50%' }, { opacity: 1, x: 0, rotateY: 0, duration: 0.36, ease: 'power3.out', clearProps: 'all' }, 0.28)
+        }, 0.14)
+        .fromTo(to, { opacity: 0, x: 26, rotateY: -6, transformPerspective: 1400, transformOrigin: '100% 50%' }, { opacity: 1, x: 0, rotateY: 0, duration: 0.3, ease: 'power3.out', clearProps: 'all' }, 0.15)
         .set(band.parentElement, { autoAlpha: 0 });
       await tl.then();
     }
