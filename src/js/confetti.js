@@ -1,7 +1,7 @@
 // One-shot confetti + petal burst on a temporary full-screen canvas.
 const COLORS = ['#FFD21F', '#F2B93A', '#FFF3B0', '#E3A50B', '#FFE27A', '#7DB343', '#E9893A', '#FFFFFF'];
 
-export function burst(x, y, { count = 110, spread = 1, petals = false } = {}) {
+export function burst(x, y, { count = 110, spread = 1, petals = false, angle = -Math.PI / 2, power = 1 } = {}) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const canvas = document.createElement('canvas');
   canvas.className = 'confetti-canvas';
@@ -16,8 +16,8 @@ export function burst(x, y, { count = 110, spread = 1, petals = false } = {}) {
 
   const n = window.innerWidth < 640 ? Math.round(count * 0.7) : count;
   const parts = Array.from({ length: n }, () => {
-    const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.25 * spread;
-    const v = 380 + Math.random() * 520;
+    const a = angle + (Math.random() - 0.5) * Math.PI * 1.25 * spread;
+    const v = (380 + Math.random() * 520) * power;
     const kind = petals || Math.random() < 0.3 ? 'petal' : Math.random() < 0.5 ? 'rect' : 'dot';
     return {
       x, y,

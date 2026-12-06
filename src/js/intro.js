@@ -1,7 +1,7 @@
-// First-visit gift box: tap → lid pops, petals burst, then the site appears.
+// Gift box on every visit: tap → BOOM (sound, flash, confetti, fireworks) + birthday banner, then the site appears.
 import { gsap } from 'gsap';
 import { reducedMotion } from './ui.js';
-import { burst } from './confetti.js';
+import { playBoom, boomVisuals, showBanner } from './celebrate.js';
 import { garlandSVG } from './amaltas.js';
 
 const BOX = `
@@ -82,7 +82,10 @@ export function runIntro(content) {
     };
     btn.addEventListener('click', () => {
       btn.disabled = true;
+      // must start inside the tap so phones allow sound; timed to land with the lid popping
+      playBoom(reducedMotion() ? 0 : 0.42);
       if (reducedMotion()) {
+        showBanner(content);
         finish();
         return;
       }
@@ -90,7 +93,10 @@ export function runIntro(content) {
       const tl = gsap.timeline({ onComplete: finish });
       tl.to(btn, { rotate: 4, duration: 0.07, yoyo: true, repeat: 5, ease: 'sine.inOut' })
         .to(host.querySelector('.gift-lid'), { y: -190, x: 30, rotate: -24, opacity: 0, duration: 0.75, ease: 'power2.out', transformOrigin: '50% 50%' })
-        .add(() => burst(r.left + r.width / 2, r.top + r.height * 0.45, { count: 130, petals: false }), '<0.05')
+        .add(() => {
+          boomVisuals(r.left + r.width / 2, r.top + r.height * 0.45);
+          showBanner(content);
+        }, '<0.05')
         .to(host.querySelector('.intro-glow'), { scale: 3.2, opacity: 1, duration: 0.7, ease: 'power2.out' }, '<')
         .to(host.querySelectorAll('.intro-line, .intro-cta, .gift-tag'), { opacity: 0, duration: 0.3 }, '<')
         .to(host, { opacity: 0, duration: 0.55, ease: 'power1.in' }, '-=0.15');

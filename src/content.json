@@ -54,9 +54,9 @@
     "_todo": "25th March, 2025, 7:35 PM IST",
     "note": "and counting, every single second",
     "countdown": {
-      "date": "2026-12-07T19:30:00+05:30",
-      "label": "until our next date",
-      "doneLabel": "it's today! ♡"
+      "date": "2026-12-07T00:00:00+05:30",
+      "label": "until your birthday",
+      "doneLabel": "it's your birthday! ♡"
     }
   },
 
@@ -156,11 +156,13 @@
     "photosKicker": "photos",
     "photosTitle": "Little Snapshots",
     "photos": [
-      { "photo": "photos/gallery/1.jpg", "caption": "" },
-      { "photo": "photos/gallery/2.jpg", "caption": "" },
-      { "photo": "photos/gallery/3.jpg", "caption": "" },
-      { "photo": "photos/gallery/4.jpg", "caption": "" },
-      { "photo": "photos/gallery/5.jpg", "caption": "" }
+      { "photo": "photos/gallery/1.webp", "caption": "" },
+      { "photo": "photos/gallery/2.webp", "caption": "" },
+      { "photo": "photos/gallery/3.webp", "caption": "" },
+      { "photo": "photos/gallery/4.webp", "caption": "" },
+      { "photo": "photos/gallery/5.webp", "caption": "" },
+      { "photo": "photos/gallery/6.webp", "caption": "" },
+      { "photo": "photos/gallery/7.webp", "caption": "" }
     ],
     "videosKicker": "videos",
     "videosTitle": "Moving Moments",

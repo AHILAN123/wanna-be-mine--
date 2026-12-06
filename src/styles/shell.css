@@ -321,3 +321,92 @@ body:not(.site-ready) .bday-hero > * { opacity: 0; }
   .tabs { gap: 0; }
   .tab { font-size: 1.12rem; padding: 0.3rem 0.42rem; }
 }
+
+/* ───── BOOM: flash + shockwave ───── */
+.boom-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFF6C8 35%, rgba(255, 226, 110, 0.6) 70%, rgba(255, 210, 80, 0.3));
+}
+.boom-ring {
+  position: fixed;
+  z-index: 58;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 244, 190, 0.95);
+  box-shadow: 0 0 30px rgba(255, 220, 100, 0.9), inset 0 0 24px rgba(255, 220, 100, 0.8);
+  pointer-events: none;
+}
+
+/* ───── HAPPY BIRTHDAY bunting banner ───── */
+.bday-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(var(--header-h) + 2px);
+  z-index: 58;
+  pointer-events: none;
+  display: grid;
+  gap: 0;
+  padding: 0 clamp(6px, 2vw, 40px);
+}
+.bunting {
+  --pw: clamp(22px, calc((100vw - 24px) / 15), 58px);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: clamp(1px, 0.4vw, 6px);
+  height: calc(var(--pw) * 1.22 + 14px);
+}
+.bunting-string {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 14px;
+  overflow: visible;
+}
+.bunting-string path { fill: none; stroke: #6E4A22; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.pennant {
+  position: relative;
+  width: var(--pw);
+  height: calc(var(--pw) * 1.22);
+  margin-top: calc(var(--sag, 0) * 12px + 2px);
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 0;
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: calc(var(--pw) * 0.16); /* % padding would use the whole row's width */
+  filter: drop-shadow(0 3px 3px rgba(80, 40, 0, 0.3));
+}
+.pennant.is-gap { width: calc(var(--pw) * 0.45); clip-path: none; filter: none; }
+.pennant b {
+  font-family: "Abril Fatface", Georgia, serif;
+  font-weight: 400;
+  font-size: calc(var(--pw) * 0.56);
+  line-height: 1;
+}
+.pennant::after {
+  /* stitched hem */
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 7%;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.7);
+}
+.p-gold { background: linear-gradient(170deg, #FFF3B0, #FFD21F 45%, #E3A50B); color: #6E3A05; }
+.p-cream { background: linear-gradient(170deg, #FFFDF2, #FBEFD0); color: #8C4A06; }
+.p-leaf { background: linear-gradient(170deg, #A6CF5B, #7DB343 50%, #4E8A2E); color: #FFFDF2; }
+.p-honey { background: linear-gradient(170deg, #FFD99A, #F2B93A 50%, #C4860A); color: #FFFDF2; }
+.p-cream::after { border-top-color: rgba(196, 134, 10, 0.6); }
+@media (min-width: 768px) {
+  .bunting { --pw: clamp(32px, calc((100vw - 120px) / 22), 52px); }
+}
