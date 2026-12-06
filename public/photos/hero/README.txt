@@ -1,9 +1,14 @@
-HERO PHOTO
-==========
-Expected filename:
+HERO PHOTOS
+===========
+Expected filenames:
 
-  us.jpg              <- the photo in the tilted polaroid at the very top
+  her.jpg   <- the BIG photo of her on the Home page (birthday hero)
+               path: src/content.json -> hero.heroPhoto
+               crop: src/content.json -> hero.heroPhotoPosition ("50% 30%" = keep the
+               upper-middle in frame; change it if her face gets cut off)
+               A portrait (taller than wide) photo looks best.
 
-Path is set in src/content.json -> hero.photo ("photos/hero/us.jpg").
-A roughly square or portrait photo looks best in the polaroid, but any
-aspect ratio works. Until it exists, a "photo coming soon ♡" placeholder shows.
+  us.jpg    <- the first tile on the Gallery page ("us, obviously ♡")
+
+Until a file exists, a hand-drawn "photo coming soon ♡" frame is shown at the same size.
+Keep each photo under ~500 KB (about 1200px on the long side).

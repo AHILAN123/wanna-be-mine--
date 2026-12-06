@@ -1,0 +1,206 @@
+/* ───────── HOME · birthday hero ───────── */
+.bday-hero {
+  position: relative;
+  z-index: 4;
+  min-height: calc(100svh - var(--header-h) - var(--tabbar-h) - var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--garland-h, 220px) * 0.07) 1rem 0.6rem;
+  gap: clamp(0.15rem, 1.1svh, 0.7rem);
+}
+
+/* 1 · photo in an arch */
+.bday-photo-wrap { position: relative; flex: none; }
+.bday-glow {
+  position: absolute;
+  inset: -22% -30%;
+  z-index: 0;
+  background: radial-gradient(closest-side, rgba(255, 251, 222, 0.95), rgba(255, 238, 160, 0.6) 55%, rgba(255, 230, 130, 0));
+  pointer-events: none;
+}
+.bday-frame {
+  --r: 50% 50% 16px 16px / 36% 36% 16px 16px;
+  position: relative;
+  z-index: 1;
+  height: min(40svh, calc(76vw * 1.25), 620px);
+  aspect-ratio: 4 / 5;
+  padding: 9px;
+  background:
+    var(--fibres) 0 0 / 220px,
+    #FFF9E6;
+  border: 2px solid #C9971C;
+  border-radius: var(--r);
+  box-shadow: 0 20px 34px rgba(110, 60, 0, 0.26), 0 3px 5px rgba(110, 60, 0, 0.18);
+}
+.bday-frame::after {
+  /* thin inner gold line */
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(201, 151, 28, 0.7);
+  border-radius: var(--r);
+  pointer-events: none;
+}
+.bday-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 10px 10px / 35% 35% 10px 10px;
+}
+.bday-photo .ph-text { margin-top: 40%; }
+.arch-garland { position: absolute; z-index: 2; pointer-events: none; overflow: visible; }
+.drip { transform-box: fill-box; transform-origin: 50% 0; animation: sway var(--sway-d, 6s) ease-in-out infinite alternate; }
+.corner-leaves {
+  position: absolute;
+  z-index: 3;
+  width: 36%;
+  left: -16%;
+  bottom: -10%;
+  overflow: visible;
+  pointer-events: none;
+}
+.corner-leaves.is-flip { left: auto; right: -16%; transform: scaleX(-1); }
+
+/* soft cream halo behind each line of text so it reads on gold */
+.bday-name, .bday-heading, .bday-age { position: relative; margin: 0; }
+.bday-name::before, .bday-heading::before, .bday-age::before {
+  content: "";
+  position: absolute;
+  inset: -14% -10%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 249, 220, 0.85), rgba(255, 245, 200, 0));
+  pointer-events: none;
+}
+
+/* 2 · her name */
+.bday-name { line-height: 0; margin-top: clamp(0.3rem, 1.4svh, 0.9rem); }
+.name-svg {
+  display: block;
+  height: clamp(54px, 8.6svh, 116px);
+  width: auto;
+  max-width: 92vw;
+  margin: 0 auto;
+  overflow: visible;
+}
+.name-text {
+  font-family: var(--script);
+  font-size: 120px;
+  fill: url(#name-shimmer);
+  stroke: #4A2A10;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+/* 3 · Happy Birthday */
+.bday-heading {
+  font-family: "Abril Fatface", "Didot", Georgia, serif;
+  font-size: clamp(2.1rem, min(10.4vw, 6.4svh), 4.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.hb-letter {
+  display: inline-block;
+  background: linear-gradient(172deg, #FFF7CF 0%, #FFD84D 26%, #E8A511 48%, #FFE58C 60%, #C98410 82%, #A86A08 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.7px #7A3F05;
+  filter: drop-shadow(0 1px 0 #9C5B0B) drop-shadow(0 2px 0 #7A3F05) drop-shadow(0 2px 0 #5E3110) drop-shadow(0 7px 7px rgba(80, 40, 0, 0.28));
+}
+.hb-space { display: inline-block; width: 0.28em; }
+.hb-spark { position: absolute; pointer-events: none; animation: twinkle 1.9s ease-in-out infinite; }
+.hb-spark svg { width: 100%; height: 100%; display: block; fill: #FFF6C8; stroke: #C4860A; stroke-width: 2; }
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.6; }
+  50% { transform: scale(1.15) rotate(20deg); opacity: 1; }
+}
+
+/* 4 · HAPPY 20 */
+.bday-age {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  line-height: 0.8;
+  margin-top: clamp(0.1rem, 0.8svh, 0.5rem);
+}
+.age-happy {
+  font-family: "Abril Fatface", Georgia, serif;
+  font-size: clamp(1.5rem, min(7.6vw, 4.6svh), 3rem);
+  letter-spacing: 0.08em;
+  color: #6E3A05;
+  transform: rotate(-8deg) translateY(-0.4em);
+  text-shadow: 0 2px 0 rgba(255, 248, 210, 0.9), 0 0 14px rgba(255, 250, 220, 0.9);
+}
+.age-num {
+  display: flex;
+  font-family: "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(5.4rem, min(36vw, 17svh), 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+.digit { position: relative; display: inline-block; }
+.digit-face {
+  display: block;
+  padding: 0 0.02em;
+  background: linear-gradient(158deg, #FFF9D6 0%, #FFE066 16%, #F7BE22 36%, #DB8F0B 54%, #FFE27A 68%, #E7A616 82%, #B0700A 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2.5px #8C4A06;
+  filter: drop-shadow(0 3px 0 #9C5B0B) drop-shadow(0 4px 0 #6E3A05) drop-shadow(0 16px 14px rgba(80, 40, 0, 0.32));
+}
+/* balloon shine */
+.digit::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 18%;
+  left: 20%;
+  width: 0.1em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  transform: rotate(28deg);
+  filter: blur(0.6px);
+  pointer-events: none;
+}
+.digit-string {
+  position: absolute;
+  left: 50%;
+  top: 88%;
+  width: 0.09em;
+  height: 0.34em;
+  transform: translateX(-50%);
+  overflow: visible;
+  fill: none;
+  stroke: #8A6A3A;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+.is-landed .digit { animation: bob-digit 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.4s); }
+@keyframes bob-digit {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50% { transform: translateY(-10px) rotate(2.5deg); }
+}
+
+.bday-scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: clamp(0.2rem, 1.6svh, 1.4rem);
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-decoration: none;
+}
+.bday-scroll .doodle-wrap { width: 16px; height: 24px; animation: bob 2.4s ease-in-out infinite; }
+
+@media (min-width: 768px) {
+  .bday-hero { padding-top: calc(var(--garland-h, 300px) * 0.12); }
+  .bday-frame { height: min(38svh, 600px); aspect-ratio: 5 / 6; }
+}

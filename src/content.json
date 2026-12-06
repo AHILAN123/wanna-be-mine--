@@ -12,7 +12,36 @@
     "_todo": "TODO: replace 'Her Name' and 'My Name' with your real names"
   },
 
+  "birthday": {
+    "nickname": "Her Nickname",
+    "logoSuffix": "'s Birthday ♡",
+    "heading": "Happy Birthday",
+    "happyWord": "HAPPY",
+    "age": 20,
+    "scrollHint": "scroll",
+    "_todo": "TODO: set 'nickname' (shown in the header logo as \"<nickname>'s Birthday ♡\"). 'age' is the big number on the Home page."
+  },
+
+  "intro": {
+    "tag": "for you",
+    "line": "a little something for you…",
+    "cta": "tap to open ♡"
+  },
+
+  "nav": [
+    { "route": "home", "label": "Home", "short": "Home" },
+    { "route": "places", "label": "Our Places", "short": "Places" },
+    { "route": "gallery", "label": "Gallery", "short": "Gallery" },
+    { "route": "reasons", "label": "Reasons", "short": "Reasons" },
+    { "route": "letters", "label": "Letters", "short": "Letters" },
+    { "route": "gift", "label": "Your Gift", "short": "Gift" }
+  ],
+
   "hero": {
+    "heroPhoto": "photos/hero/her.jpg",
+    "heroPhotoPosition": "50% 30%",
+    "heroPhotoAlt": "the birthday girl",
+    "_todo_heroPhoto": "heroPhotoPosition is the CSS object-position for her photo: \"50% 30%\" keeps the upper-middle (her face) in frame. Adjust if the crop cuts her off.",
     "kicker": "a little storybook of us",
     "photo": "photos/hero/us.jpg",
     "photoAlt": "the two of us",
@@ -109,6 +138,29 @@
         "signoff": "your favourite idiot"
       }
     ]
+  },
+
+  "gallery": {
+    "chapter": "a little album",
+    "title": "Gallery",
+    "intro": "the moments I keep replaying",
+    "_todo": "TODO: drop photos into public/photos/gallery/ (1.jpg, 2.jpg …) and write a caption for each. Add or remove entries freely.",
+    "items": [
+      { "photo": "photos/hero/us.jpg", "caption": "us, obviously ♡" },
+      { "photo": "photos/gallery/1.jpg", "caption": "TODO: caption" },
+      { "photo": "photos/gallery/2.jpg", "caption": "TODO: caption" },
+      { "photo": "photos/gallery/3.jpg", "caption": "TODO: caption" },
+      { "photo": "photos/gallery/4.jpg", "caption": "TODO: caption" },
+      { "photo": "photos/gallery/5.jpg", "caption": "TODO: caption" },
+      { "photo": "photos/gallery/6.jpg", "caption": "TODO: caption" },
+      { "photo": "photos/gallery/7.jpg", "caption": "TODO: caption" }
+    ]
+  },
+
+  "gift": {
+    "chapter": "unwrap slowly",
+    "title": "Your Gift",
+    "intro": "the last page, and my favourite one to write"
   },
 
   "footer": {

@@ -289,3 +289,77 @@ export function injectDefs() {
   wrap.innerHTML = `<svg id="am-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">${defsMarkup()}</svg>`;
   document.body.prepend(wrap.firstElementChild);
 }
+
+/**
+ * A garland draped along the top of an arch-shaped frame: flower clusters following the
+ * curve, with short chains dripping over the photo edge. width/height = the frame box.
+ */
+export function archGarlandSVG(width, height, { seed = 5 } = {}) {
+  const r = rng(seed);
+  const pad = 40;
+  const W = width + pad * 2;
+  const H = Math.round(height * 0.62) + pad;
+  const cx = W / 2;
+  const rx = width / 2;
+  const ry = Math.min(height * 0.36, rx * 0.95); // matches the CSS arch radius
+  const cy = pad + ry;
+  const onArc = (deg) => {
+    const a = (deg * Math.PI) / 180;
+    return { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a) };
+  };
+
+  let back = '';
+  let leaves = '';
+  let front = '';
+  // leaves tucked along the arch, pointing outward
+  for (let d = 196; d <= 344; d += 22 + r() * 10) {
+    const p = onArc(d);
+    leaves += leafMarkup(p.x, p.y, d + (r() - 0.5) * 30, { pairs: 3, size: 0.42 + r() * 0.12, r });
+  }
+  // dripping chains
+  const drips = [214, 238, 262, 278, 302, 326];
+  drips.forEach((d, i) => {
+    const p = onArc(d + (r() - 0.5) * 6);
+    const len = (i === 2 || i === 3 ? 30 : 46) + r() * 46;
+    front += `<g class="drip" style="--sway-d:${f(4.5 + r() * 3)}s;--sway-a:${f(2 + r() * 2)}deg;animation-delay:${f(-r() * 6)}s">${chainInner(p.x, p.y, len, { r, scale: 0.62 })}</g>`;
+  });
+  // dense flower festoon along the curve
+  for (let d = 192; d <= 348; d += 5.5) {
+    const p = onArc(d);
+    const off = (r() - 0.5) * 12;
+    const kind = r() < 0.18 ? 'am-fl-side' : 'am-fl';
+    const s = 0.42 + r() * 0.2;
+    const target = r() < 0.35 ? 'back' : 'front';
+    const u = `<use href="#${target === 'back' ? 'am-fl-back' : kind}" width="40" height="40" x="-20" y="-20" transform="translate(${f(p.x + off * 0.4)} ${f(p.y + off)}) rotate(${f((r() - 0.5) * 90)}) scale(${f(s)})"/>`;
+    if (target === 'back') back += u; else front += u;
+  }
+  // buds peeking out
+  for (let d = 200; d <= 340; d += 16) {
+    const p = onArc(d);
+    front += `<use href="#am-bud" width="12" height="12" x="-6" y="-6" transform="translate(${f(p.x + (r() - 0.5) * 18)} ${f(p.y - 6 - r() * 8)}) scale(${f(0.7 + r() * 0.4)})"/>`;
+  }
+  return `<svg class="arch-garland" viewBox="0 0 ${f(W)} ${f(H)}" width="${f(W)}" height="${f(H)}" style="left:${-pad}px;top:${-pad}px" aria-hidden="true" focusable="false">
+    <g opacity="0.85">${back}</g>${leaves}${front}
+  </svg>`;
+}
+
+/** Leaves tucked into a frame corner. */
+export function cornerLeavesSVG({ seed = 9, flip = false } = {}) {
+  const r = rng(seed);
+  return `<svg class="corner-leaves${flip ? ' is-flip' : ''}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    ${leafMarkup(18, 102, -62, { pairs: 4, size: 0.62, r })}
+    ${leafMarkup(18, 102, -18, { pairs: 3, size: 0.55, r })}
+    <use href="#am-fl" width="40" height="40" x="-20" y="-20" transform="translate(22 98) scale(0.55)"/>
+    <use href="#am-bud" width="12" height="12" x="-6" y="-6" transform="translate(40 92) scale(0.8)"/>
+  </svg>`;
+}
+
+/** Tiny sprig for the header logo. */
+export function logoSprigSVG() {
+  const r = rng(77);
+  return `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    ${leafMarkup(6, 14, 30, { pairs: 3, size: 0.42, r })}
+    <path d="M4 10 Q 20 14 34 22" stroke="url(#am-bark)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${chainInner(30, 20, 34, { r, scale: 0.55 })}
+  </svg>`;
+}

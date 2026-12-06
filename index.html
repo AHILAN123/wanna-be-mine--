@@ -10,111 +10,141 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Great+Vibes&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Great+Vibes&family=Abril+Fatface&family=Baloo+2:wght@700..800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <canvas id="petals" aria-hidden="true"></canvas>
 
+    <!-- gift-box intro (first visit only; built in JS) -->
+    <div id="intro" class="gift-intro" hidden></div>
+
+    <!-- sticky header: logo + tabs (desktop) / slim logo bar (mobile) -->
+    <header class="site-header" id="site-header">
+      <a class="logo" href="#/home" aria-label="Home">
+        <span class="logo-sprig" aria-hidden="true"></span>
+        <span class="logo-text script" id="logo-text"></span>
+      </a>
+      <nav class="tabs" id="tabs" aria-label="Pages"></nav>
+    </header>
+
+    <!-- mobile bottom tab bar -->
+    <nav class="tabbar" id="tabbar" aria-label="Pages"></nav>
+
+    <div class="petal-swipe" id="petal-swipe" aria-hidden="true"></div>
+
     <main id="story">
-      <!-- 1 · HERO -->
-      <header id="hero" class="hero">
-        <div class="garland" id="garland" aria-hidden="true">
-          <div class="garland-layer"></div>
-        </div>
+      <div class="garland" id="garland" aria-hidden="true">
+        <div class="garland-layer"></div>
+      </div>
 
-        <div class="hero-inner">
-          <div class="hero-title-wrap">
-            <p class="kicker hand" data-text="hero.kicker"></p>
-            <h1 class="hero-title script">
-              <span class="name name-her" data-text="names.her"></span>
-              <span class="amp" aria-hidden="false"><span class="amp-glyph">&amp;</span></span>
-              <span class="name name-me" data-text="names.me"></span>
-            </h1>
-            <div class="hero-underline" aria-hidden="true"></div>
+      <!-- HOME -->
+      <div class="page" data-page="home" id="page-home">
+        <section class="bday-hero" id="bday-hero" aria-label="Happy birthday">
+          <div class="bday-photo-wrap" id="bday-photo-wrap">
+            <div class="bday-glow" aria-hidden="true"></div>
+            <div class="bday-frame" id="bday-frame"></div>
           </div>
+          <h1 class="bday-name" id="bday-name"></h1>
+          <p class="bday-heading" id="bday-heading"></p>
+          <p class="bday-age" id="bday-age"></p>
+          <a class="bday-scroll hand" id="bday-scroll" href="#together"></a>
+        </section>
 
-          <figure class="polaroid-wrap">
-            <div class="polaroid" id="hero-polaroid">
-              <div class="polaroid-photo"></div>
-              <figcaption class="polaroid-caption hand" data-text="hero.polaroidCaption"></figcaption>
+        <section id="together" class="chapter chapter-together" aria-labelledby="together-title">
+          <div class="chapter-head">
+            <p class="kicker hand" data-text="together.chapter"></p>
+            <h2 id="together-title" class="chapter-title script" data-text="together.title"></h2>
+            <p class="since serif-i" id="since-line"></p>
+          </div>
+          <div class="counter-board" id="counter" role="timer" aria-live="off"></div>
+          <p class="annot annot-counter hand"><span data-text="together.note"></span></p>
+          <div class="countdown" id="countdown"></div>
+        </section>
+      </div>
+
+      <!-- OUR PLACES -->
+      <div class="page" data-page="places" id="page-places" hidden>
+        <section id="places" class="chapter chapter-places" aria-labelledby="places-title">
+          <div class="chapter-head">
+            <p class="kicker hand" data-text="places.chapter"></p>
+            <h1 id="places-title" class="chapter-title script" data-text="places.title"></h1>
+            <p class="intro serif-i" data-text="places.intro"></p>
+          </div>
+          <div class="map-shell">
+            <div class="map-paper" id="map-paper">
+              <div id="map" class="map" aria-label="Map of our places"></div>
+              <div class="map-loading hand">unfolding the map…</div>
             </div>
-            <p class="annot annot-hero hand"><span data-text="hero.annotation"></span></p>
-          </figure>
-        </div>
-
-        <a class="scroll-hint hand" href="#together">
-          <span data-text="hero.scrollHint"></span>
-        </a>
-      </header>
-
-      <!-- 2 · COUNTERS -->
-      <section id="together" class="chapter chapter-together" aria-labelledby="together-title">
-        <div class="chapter-head">
-          <p class="kicker hand" data-text="together.chapter"></p>
-          <h2 id="together-title" class="chapter-title script" data-text="together.title"></h2>
-          <p class="since serif-i" id="since-line"></p>
-        </div>
-        <div class="counter-board" id="counter" role="timer" aria-live="off"></div>
-        <p class="annot annot-counter hand"><span data-text="together.note"></span></p>
-        <div class="countdown" id="countdown"></div>
-      </section>
-
-      <!-- 3 · MAP -->
-      <section id="places" class="chapter chapter-places" aria-labelledby="places-title">
-        <div class="chapter-head">
-          <p class="kicker hand" data-text="places.chapter"></p>
-          <h2 id="places-title" class="chapter-title script" data-text="places.title"></h2>
-          <p class="intro serif-i" data-text="places.intro"></p>
-        </div>
-        <div class="map-shell">
-          <div class="map-paper" id="map-paper">
-            <div id="map" class="map" aria-label="Map of our places"></div>
-            <div class="map-loading hand">unfolding the map…</div>
+            <p class="annot annot-map hand"><span data-text="places.annotation"></span></p>
           </div>
-          <p class="annot annot-map hand"><span data-text="places.annotation"></span></p>
-        </div>
-        <div class="place-cards" id="place-cards" role="list"></div>
-      </section>
+          <div class="place-cards" id="place-cards" role="list"></div>
+        </section>
+      </div>
 
-      <!-- 4 · JAR -->
-      <section id="reasons" class="chapter chapter-reasons" aria-labelledby="reasons-title">
-        <div class="chapter-head">
-          <p class="kicker hand" data-text="reasons.chapter"></p>
-          <h2 id="reasons-title" class="chapter-title script" data-text="reasons.title"></h2>
-          <p class="intro serif-i" data-text="reasons.intro"></p>
-        </div>
-        <div class="jar-stage" id="jar-stage">
-          <button class="jar-btn" id="jar-btn" type="button" aria-describedby="jar-count"></button>
-          <p class="annot annot-jar hand"><span data-text="reasons.tapHint"></span></p>
-          <p class="jar-count hand" id="jar-count"></p>
-          <div class="reason-slot" id="reason-slot" aria-live="polite"></div>
-        </div>
-      </section>
+      <!-- GALLERY -->
+      <div class="page" data-page="gallery" id="page-gallery" hidden>
+        <section id="gallery" class="chapter chapter-gallery" aria-labelledby="gallery-title">
+          <div class="chapter-head">
+            <p class="kicker hand" data-text="gallery.chapter"></p>
+            <h1 id="gallery-title" class="chapter-title script" data-text="gallery.title"></h1>
+            <p class="intro serif-i" data-text="gallery.intro"></p>
+          </div>
+          <div class="gallery-wall" id="gallery-wall"></div>
+        </section>
+      </div>
 
-      <!-- 5 · LETTERS -->
-      <section id="letters" class="chapter chapter-letters" aria-labelledby="letters-title">
-        <div class="chapter-head">
-          <p class="kicker hand" data-text="letters.chapter"></p>
-          <h2 id="letters-title" class="chapter-title script" data-text="letters.title"></h2>
-          <p class="intro serif-i" data-text="letters.intro"></p>
-        </div>
-        <div class="envelopes" id="envelopes"></div>
-      </section>
+      <!-- REASONS -->
+      <div class="page" data-page="reasons" id="page-reasons" hidden>
+        <section id="reasons" class="chapter chapter-reasons" aria-labelledby="reasons-title">
+          <div class="chapter-head">
+            <p class="kicker hand" data-text="reasons.chapter"></p>
+            <h1 id="reasons-title" class="chapter-title script" data-text="reasons.title"></h1>
+            <p class="intro serif-i" data-text="reasons.intro"></p>
+          </div>
+          <div class="jar-stage" id="jar-stage">
+            <button class="jar-btn" id="jar-btn" type="button" aria-describedby="jar-count"></button>
+            <p class="annot annot-jar hand"><span data-text="reasons.tapHint"></span></p>
+            <p class="jar-count hand" id="jar-count"></p>
+            <div class="reason-slot" id="reason-slot" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
 
-      <!-- 6 · FOOTER -->
-      <footer id="last-page" class="last-page">
-        <div class="drift-stage" aria-hidden="true"><div class="drift-flower" id="drift-flower"></div></div>
-        <div class="note-card-wrap" id="note-card-wrap">
-        <div class="note-card" id="note-card">
-          <p class="kicker hand" data-text="footer.kicker"></p>
-          <p class="note-message hand" data-text="footer.message"></p>
-          <p class="note-sign hand"><span data-text="footer.signature"></span>,<br /><span class="script note-name" data-text="names.me"></span></p>
-        </div>
-        </div>
-        <p class="made-with serif-i" data-text="footer.madeWith"></p>
-      </footer>
+      <!-- LETTERS -->
+      <div class="page" data-page="letters" id="page-letters" hidden>
+        <section id="letters" class="chapter chapter-letters" aria-labelledby="letters-title">
+          <div class="chapter-head">
+            <p class="kicker hand" data-text="letters.chapter"></p>
+            <h1 id="letters-title" class="chapter-title script" data-text="letters.title"></h1>
+            <p class="intro serif-i" data-text="letters.intro"></p>
+          </div>
+          <div class="envelopes" id="envelopes"></div>
+        </section>
+      </div>
+
+      <!-- YOUR GIFT -->
+      <div class="page" data-page="gift" id="page-gift" hidden>
+        <section id="gift" class="chapter chapter-gift" aria-labelledby="gift-title">
+          <div class="chapter-head">
+            <p class="kicker hand" data-text="gift.chapter"></p>
+            <h1 id="gift-title" class="chapter-title script" data-text="gift.title"></h1>
+            <p class="intro serif-i" data-text="gift.intro"></p>
+          </div>
+          <div id="last-page" class="last-page">
+            <div class="drift-stage" aria-hidden="true"><div class="drift-flower" id="drift-flower"></div></div>
+            <div class="note-card-wrap" id="note-card-wrap">
+              <div class="note-card" id="note-card">
+                <p class="kicker hand" data-text="footer.kicker"></p>
+                <p class="note-message hand" data-text="footer.message"></p>
+                <p class="note-sign hand"><span data-text="footer.signature"></span>,<br /><span class="script note-name" data-text="names.me"></span></p>
+              </div>
+            </div>
+            <p class="made-with serif-i" data-text="footer.madeWith"></p>
+          </div>
+        </section>
+      </div>
     </main>
 
     <dialog id="letter-modal" class="letter-modal" aria-labelledby="letter-title">

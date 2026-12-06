@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./base.css";
-@import "./hero.css";
+@import "./shell.css";
+@import "./bday.css";
+@import "./gallery.css";
 @import "./counters.css";
 @import "./map.css";
 @import "./jar.css";
