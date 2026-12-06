@@ -50,8 +50,17 @@
   border-radius: 50% 50% 10px 10px / 35% 35% 10px 10px;
 }
 .bday-photo .ph-text { margin-top: 40%; }
-.arch-garland { position: absolute; z-index: 2; pointer-events: none; overflow: visible; }
-.drip { transform-box: fill-box; transform-origin: 50% 0; animation: sway var(--sway-d, 6s) ease-in-out infinite alternate; }
+.arch-garland {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+  /* sway the whole garland as one GPU layer (cheaper than animating inside the SVG) */
+  transform-origin: 50% 30%;
+  will-change: transform;
+  animation: arch-sway 6.5s ease-in-out infinite alternate;
+}
+@keyframes arch-sway { from { transform: rotate(-0.7deg) translateY(0); } to { transform: rotate(0.7deg) translateY(2px); } }
 .corner-leaves {
   position: absolute;
   z-index: 3;
@@ -143,7 +152,7 @@
   line-height: 0.86;
   letter-spacing: -0.03em;
 }
-.digit { position: relative; display: inline-block; }
+.digit { position: relative; display: inline-block; will-change: transform; }
 .digit-face {
   display: block;
   padding: 0 0.02em;

@@ -9,10 +9,11 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='%23FFD21F' stroke='%23C4860A' stroke-width='1'%3E%3Cellipse cy='-9' rx='6' ry='9'/%3E%3Cellipse cy='-9' rx='6' ry='9' transform='rotate(72)'/%3E%3Cellipse cy='-9' rx='6' ry='9' transform='rotate(144)'/%3E%3Cellipse cy='-9' rx='6' ry='9' transform='rotate(216)'/%3E%3Cellipse cy='-9' rx='6' ry='9' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='3' fill='%23C4860A'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Great+Vibes&family=Abril+Fatface&family=Baloo+2:wght@700..800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- fonts load without blocking the first paint; only the weights actually used -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&amp;family=Fraunces:ital,wght@0,400;0,600;1,400&amp;family=Great+Vibes&amp;family=Abril+Fatface&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;text=0123456789&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&amp;family=Fraunces:ital,wght@0,400;0,600;1,400&amp;family=Great+Vibes&amp;family=Abril+Fatface&amp;display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;text=0123456789&amp;display=swap" /></noscript>
+    <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
   </head>
   <body>
     <canvas id="petals" aria-hidden="true"></canvas>

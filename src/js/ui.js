@@ -30,7 +30,7 @@ function sketchyRect(w, h, r) {
 }
 
 /** A photo slot: shows a hand-drawn "photo coming soon ♡" frame until (unless) the image loads. */
-export function photoSlot(src, alt = '', { label = 'photo coming soon ♡', cls = '' } = {}) {
+export function photoSlot(src, alt = '', { label = 'photo coming soon ♡', cls = '', eager = false } = {}) {
   const wrap = el('div', `photo-slot ${cls}`);
   const r = rng(frameSeed++);
   wrap.innerHTML = `
@@ -45,8 +45,9 @@ export function photoSlot(src, alt = '', { label = 'photo coming soon ♡', cls 
     </div>`;
   if (src) {
     const img = new Image();
-    img.loading = 'lazy';
+    img.loading = eager ? 'eager' : 'lazy';
     img.decoding = 'async';
+    if (eager) img.fetchPriority = 'high';
     img.alt = alt;
     img.className = 'ph-img';
     img.addEventListener('load', () => wrap.classList.add('is-loaded'), { once: true });

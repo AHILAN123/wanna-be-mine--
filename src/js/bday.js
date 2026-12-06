@@ -13,7 +13,7 @@ export function initBirthday(content) {
   const wrap = document.getElementById('bday-photo-wrap');
 
   /* 1 · photo in an arched, gold-lined frame */
-  const slot = photoSlot(H.heroPhoto, H.heroPhotoAlt || '', { cls: 'bday-photo' });
+  const slot = photoSlot(H.heroPhoto, H.heroPhotoAlt || '', { cls: 'bday-photo', eager: true });
   const img = slot.querySelector('img');
   if (img && H.heroPhotoPosition) img.style.objectPosition = H.heroPhotoPosition;
   frame.append(slot);

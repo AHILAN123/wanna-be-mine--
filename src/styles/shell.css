@@ -281,6 +281,7 @@ body:not(.site-ready) .bday-hero > * { opacity: 0; }
   cursor: pointer;
   width: min(68vw, 300px);
   animation: gift-wiggle 3.2s ease-in-out infinite;
+  will-change: transform;
   -webkit-tap-highlight-color: transparent;
   filter: drop-shadow(0 16px 18px rgba(110, 60, 0, 0.2));
 }

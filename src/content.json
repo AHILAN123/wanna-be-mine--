@@ -36,11 +36,11 @@
   ],
 
   "hero": {
-    "heroPhoto": "photos/hero/her.jpg",
+    "heroPhoto": "photos/hero/her.webp",
     "heroPhotoPosition": "50% 30%",
     "heroPhotoAlt": "Riya",
     "kicker": "a little storybook of us",
-    "photo": "photos/hero/us.jpg",
+    "photo": "photos/hero/us.webp",
     "photoAlt": "the two of us",
     "polaroidCaption": "us, obviously ♡",
     "annotation": "my favourite view",
@@ -75,7 +75,7 @@
         "lat": 25.613824,
         "lng": 85.114754,
         "memory": "yaad apan dono pehli baar mile the bohooottt din baad yaha peeee - 11th May, 2025",
-        "photo": "photos/places/first-date.jpg"
+        "photo": "photos/places/first-date.webp"
       },
       {
         "id": "Ahilan Birthday",
@@ -84,16 +84,33 @@
         "lat": 25.628813,
         "lng": 85.108048,
         "memory": "Mera bday ka dinnnn, one offf the besttt days of my lifeeee",
-        "photo": "photos/places/bday.jpg"
+        "photo": "photos/places/bday.webp"
+      },
+      {
+        "id": "long-date",
+        "title": "Long Date",
+        "date": "2025-07-17",
+        "memory": "",
+        "photo": "photos/places/long-date.webp",
+        "_todo": "TODO: add lat/lng for this place (open the site with ?pinmode=1, click the spot, copy) and upload photos/places/long-date.webp"
       },
       {
         "id": "Mueseum Dayyy",
         "title": "Mueseum Dayyy",
-        "date": "2025-07-15",
+        "date": "2025-07-21",
         "lat": 25.638813,
         "lng": 85.118048,
         "memory": "Jane ke pehle ka last din😭",
-        "photo": "photos/places/mueseum.jpg"
+        "photo": "photos/places/mueseum.webp"
+      },
+      {
+        "id": "zoo",
+        "title": "Zoo",
+        "date": "2025-10-24",
+        "lat": 25.596513,
+        "lng": 85.099304,
+        "memory": "",
+        "photo": "photos/places/zoo.webp"
       }
     ]
   },
@@ -153,9 +170,10 @@
     "chapter": "a little album",
     "title": "Gallery",
     "intro": "the moments I keep replaying",
-    "photosKicker": "photos",
-    "photosTitle": "Little Snapshots",
+    "photosKicker": "our little snapshots",
+    "photosTitle": "Photos",
     "photos": [
+      { "photo": "photos/hero/us.webp", "caption": "" },
       { "photo": "photos/gallery/1.webp", "caption": "" },
       { "photo": "photos/gallery/2.webp", "caption": "" },
       { "photo": "photos/gallery/3.webp", "caption": "" },
@@ -164,8 +182,8 @@
       { "photo": "photos/gallery/6.webp", "caption": "" },
       { "photo": "photos/gallery/7.webp", "caption": "" }
     ],
-    "videosKicker": "videos",
-    "videosTitle": "Moving Moments",
+    "videosKicker": "moving moments",
+    "videosTitle": "Videos",
     "videosIntro": "press play ♡",
     "videos": [
       { "src": "videos/1.mp4", "poster": "", "caption": "" },

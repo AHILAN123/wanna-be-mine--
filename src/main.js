@@ -1,7 +1,6 @@
 import './styles/main.css';
 import content from './content.json';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { injectDefs, garlandSVG, cornerSprigSVG, flowerSVG } from './js/amaltas.js';
 import { bindText, photoSlot, washi, deckle, wash, doodle, el, reducedMotion } from './js/ui.js';
 import { startPetals } from './js/petals.js';
@@ -13,7 +12,6 @@ import { createRouter } from './js/router.js';
 import { initBirthday } from './js/bday.js';
 import { needsIntro, runIntro } from './js/intro.js';
 
-gsap.registerPlugin(ScrollTrigger);
 const SHOT = new URLSearchParams(location.search).has('shot'); // ?shot: no entrance animations (design screenshots)
 
 /* ───────── text from content.json ───────── */
@@ -77,17 +75,6 @@ initCounters(content);
 
 /* ───────── Our Places: cards now, Leaflet only when the page opens ───────── */
 const mapPaper = document.getElementById('map-paper');
-deckle(mapPaper, { amp: 3.5, steps: 70, seed: 8, torn: 'bottom' });
-mapPaper.insertAdjacentHTML(
-  'beforeend',
-  `<div class="compass" aria-hidden="true"><svg viewBox="0 0 100 100" class="doodle">
-    <circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="36" stroke-dasharray="2 5"/>
-    <path d="M50 10 L57 50 L50 90 L43 50 Z" fill="rgba(227,165,11,.45)"/><path d="M10 50 L50 44 L90 50 L50 56 Z"/>
-    <text x="50" y="7" text-anchor="middle" font-family="Caveat" font-size="14" stroke="none" fill="#5E3B1C">N</text>
-  </svg></div>`
-);
-document.querySelector('.annot-map').append(doodle('arrowDown'));
-
 let mapLoading = null;
 const loadMap = () => {
   if (mapLoading) return mapLoading;
@@ -99,52 +86,77 @@ const loadMap = () => {
   return mapLoading;
 };
 
-const cardsWrap = document.getElementById('place-cards');
-const fmtDay = (d) => {
-  const dt = new Date(String(d).length <= 10 ? `${d}T12:00:00+05:30` : d);
-  return isNaN(dt) ? d : new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' }).format(dt);
-};
-(content.places.items || []).forEach((p, i) => {
-  const c = el('button', 'place-card');
-  c.type = 'button';
-  c.setAttribute('role', 'listitem');
-  c.setAttribute('aria-label', `${p.title}: show on map`);
-  c.append(washi(['cream', 'honey', 'leaf'][i % 3]));
-  c.append(photoSlot(p.photo, p.title));
-  c.append(el('h3', '', p.title));
-  if (p.date) c.append(el('p', 'pc-date', fmtDay(p.date)));
-  const go = el('p', 'pc-go', 'find it on the map');
-  go.prepend(doodle('heart'));
-  go.firstChild.style.cssText = 'width:16px;height:14px';
-  c.append(go);
-  c.addEventListener('click', async () => {
-    const api = await loadMap();
-    mapPaper.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
-    setTimeout(() => api.flyTo(p.id ?? String(i)), 350);
+// cards, torn edge & compass are built the first time the page opens
+function setupPlaces() {
+  deckle(mapPaper, { amp: 3.5, steps: 70, seed: 8, torn: 'bottom' });
+  mapPaper.insertAdjacentHTML(
+    'beforeend',
+    `<div class="compass" aria-hidden="true"><svg viewBox="0 0 100 100" class="doodle">
+      <circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="36" stroke-dasharray="2 5"/>
+      <path d="M50 10 L57 50 L50 90 L43 50 Z" fill="rgba(227,165,11,.45)"/><path d="M10 50 L50 44 L90 50 L50 56 Z"/>
+      <text x="50" y="7" text-anchor="middle" font-family="Caveat" font-size="14" stroke="none" fill="#5E3B1C">N</text>
+    </svg></div>`
+  );
+  document.querySelector('.annot-map').append(doodle('arrowDown'));
+
+  const cardsWrap = document.getElementById('place-cards');
+  const fmtDay = (d) => {
+    const dt = new Date(String(d).length <= 10 ? `${d}T12:00:00+05:30` : d);
+    return isNaN(dt) ? d : new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' }).format(dt);
+  };
+  (content.places.items || []).forEach((p, i) => {
+    const c = el('button', 'place-card');
+    c.type = 'button';
+    c.setAttribute('role', 'listitem');
+    c.setAttribute('aria-label', `${p.title}: show on map`);
+    c.append(washi(['cream', 'honey', 'leaf'][i % 3]));
+    c.append(photoSlot(p.photo, p.title));
+    c.append(el('h3', '', p.title));
+    if (p.date) c.append(el('p', 'pc-date', fmtDay(p.date)));
+    const pinned = Number.isFinite(+p.lat) && Number.isFinite(+p.lng) && p.lat !== '' && p.lng !== '';
+    const go = el('p', 'pc-go', pinned ? 'find it on the map' : 'pin coming soon');
+    go.prepend(doodle('heart'));
+    go.firstChild.style.cssText = 'width:16px;height:14px';
+    c.append(go);
+    if (pinned) {
+      c.addEventListener('click', async () => {
+        const api = await loadMap();
+        mapPaper.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => api.flyTo(p.id ?? String(i)), 350);
+      });
+    } else {
+      c.setAttribute('aria-label', `${p.title}`);
+      c.classList.add('is-unpinned');
+    }
+    cardsWrap.append(c);
   });
-  cardsWrap.append(c);
-});
+}
 
-/* ───────── Reasons, Letters ───────── */
-initJar(content);
-initLetters(content);
-
-/* ───────── Your Gift (the last-page note, tied with a bow) ───────── */
-document.getElementById('drift-flower').innerHTML = flowerSVG({ size: 46 });
-const noteWrap = document.getElementById('note-card-wrap');
-deckle(document.getElementById('note-card'), { amp: 4, steps: 50, seed: 101 });
-noteWrap.append(
-  washi('gold', 'top:-12px;left:-18px;transform:rotate(-30deg)'),
-  washi('leaf', 'bottom:-10px;right:-16px;transform:rotate(-28deg)')
-);
-noteWrap.insertAdjacentHTML(
-  'beforeend',
-  `<svg class="gift-bow" viewBox="0 0 120 70" aria-hidden="true">
-    <path d="M60 30 C 34 2 8 12 22 30 C 30 40 50 36 60 30 Z M60 30 C 86 2 112 12 98 30 C 90 40 70 36 60 30 Z" fill="#F2B93A" stroke="#8C5A0B" stroke-width="1.6"/>
-    <path d="M56 34 C 48 48 40 58 30 66 M64 34 C 72 48 80 58 90 66" stroke="#E3A50B" stroke-width="7" stroke-linecap="round" fill="none"/>
-    <ellipse cx="60" cy="31" rx="9" ry="8" fill="#FFD650" stroke="#8C5A0B" stroke-width="1.6"/>
-  </svg>`
-);
+/* ───────── Reasons, Letters, Your Gift: built on first visit ───────── */
+function setupGift() {
+  document.getElementById('drift-flower').innerHTML = flowerSVG({ size: 46 });
+  const noteWrap = document.getElementById('note-card-wrap');
+  deckle(document.getElementById('note-card'), { amp: 4, steps: 50, seed: 101 });
+  noteWrap.append(
+    washi('gold', 'top:-12px;left:-18px;transform:rotate(-30deg)'),
+    washi('leaf', 'bottom:-10px;right:-16px;transform:rotate(-28deg)')
+  );
+  noteWrap.insertAdjacentHTML(
+    'beforeend',
+    `<svg class="gift-bow" viewBox="0 0 120 70" aria-hidden="true">
+      <path d="M60 30 C 34 2 8 12 22 30 C 30 40 50 36 60 30 Z M60 30 C 86 2 112 12 98 30 C 90 40 70 36 60 30 Z" fill="#F2B93A" stroke="#8C5A0B" stroke-width="1.6"/>
+      <path d="M56 34 C 48 48 40 58 30 66 M64 34 C 72 48 80 58 90 66" stroke="#E3A50B" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <ellipse cx="60" cy="31" rx="9" ry="8" fill="#FFD650" stroke="#8C5A0B" stroke-width="1.6"/>
+    </svg>`
+  );
+}
+const once = (fn) => { let done = false; return () => { if (!done) { done = true; fn(); } }; };
+const setup = {
+  places: once(setupPlaces),
+  reasons: once(() => initJar(content)),
+  letters: once(() => initLetters(content)),
+  gift: once(setupGift),
+};
 
 /* ───────── petals (shared across pages) ───────── */
 startPetals(document.getElementById('petals'));
@@ -174,13 +186,13 @@ const router = createRouter({
   fallback: 'home',
   onLeave: (_from, to) => nav.setActive(to), // move the ring the moment a tab is tapped
   onEnter: (route) => {
+    setup[route]?.();
     nav.setActive(route);
     if (siteReady) enterPage(route);
     if (route === 'places') loadMap();
     if (route === 'gallery') import('./js/gallery.js').then(({ buildGallery }) => buildGallery(content));
   },
   onShown: (route) => {
-    ScrollTrigger.refresh();
     if (route === 'places') loadMap().then((api) => requestAnimationFrame(() => api.invalidate()));
     if (route === 'home' && siteReady) bday.play();
   },
@@ -200,10 +212,19 @@ const reveal = () => {
 if (needsIntro()) runIntro(content).then(reveal);
 else reveal();
 
-/* ───────── garland parallax ───────── */
-gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-  if (SHOT) return;
-  gsap.to('.garland-back', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: 'main', start: 'top top', end: '+=600', scrub: true } });
-  gsap.to('.garland-front', { yPercent: -4, ease: 'none', scrollTrigger: { trigger: 'main', start: 'top top', end: '+=600', scrub: true } });
-});
-document.fonts?.ready.then(() => ScrollTrigger.refresh());
+/* ───────── garland parallax (tiny scroll handler instead of a scroll plugin) ───────── */
+if (!SHOT && !reducedMotion()) {
+  const back = () => document.querySelector('.garland-back');
+  const front = () => document.querySelector('.garland-front');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = Math.min(window.scrollY, 600);
+    const b = back(), f = front();
+    if (b) b.style.transform = `translate3d(0, ${(-y * 0.1).toFixed(1)}px, 0)`;
+    if (f) f.style.transform = `translate3d(0, ${(-y * 0.04).toFixed(1)}px, 0)`;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking && window.scrollY < 700) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+}

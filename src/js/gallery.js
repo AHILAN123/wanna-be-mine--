@@ -72,11 +72,8 @@ export function buildGallery(content) {
         if (vid.videoWidth) screen.style.aspectRatio = `${vid.videoWidth} / ${vid.videoHeight}`;
         screen.classList.add('is-loaded');
       }, { once: true });
-      // no file yet → drop this frame (and the whole section if none exist)
-      vid.addEventListener('error', () => {
-        card.remove();
-        if (!reel.children.length) videos.hidden = true;
-      }, { once: true });
+      // no file yet → keep the 'video coming soon' frame
+      vid.addEventListener('error', () => vid.remove(), { once: true });
       // only one video plays at a time
       vid.addEventListener('play', () => players.forEach((p) => p !== vid && p.pause()));
       vid.src = asset(v.src);

@@ -29,7 +29,7 @@ export function startPetals(canvas) {
       vr: (Math.random() - 0.5) * 1.2,
       flip: Math.random() * Math.PI * 2,
       vflip: 1 + Math.random() * 1.6,
-      c: COLORS[(Math.random() * COLORS.length) | 0],
+      sprite: sprites[(Math.random() * sprites.length) | 0], // sprites exist before make() is first called
     };
   };
 
@@ -45,35 +45,45 @@ export function startPetals(canvas) {
     petals.length = n;
   };
 
+  // Pre-draw each petal colour once onto a small canvas; each frame only stamps it (no per-frame gradients).
+  const SPRITE = 48;
+  const sprites = COLORS.map(([c0, c1]) => {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = SPRITE;
+    const g2 = cv.getContext('2d');
+    const s = SPRITE * 0.42;
+    g2.translate(SPRITE / 2, SPRITE / 2);
+    const g = g2.createRadialGradient(0, s * 0.6, 0, 0, 0, s * 1.2);
+    g.addColorStop(0, c0);
+    g.addColorStop(1, c1);
+    g2.fillStyle = g;
+    g2.beginPath();
+    g2.moveTo(0, s * 0.9);
+    g2.bezierCurveTo(-s * 0.85, s * 0.5, -s * 0.9, -s * 0.7, 0, -s);
+    g2.bezierCurveTo(s * 0.9, -s * 0.7, s * 0.85, s * 0.5, 0, s * 0.9);
+    g2.fill();
+    g2.strokeStyle = 'rgba(196,134,10,0.45)';
+    g2.lineWidth = 1.2;
+    g2.beginPath();
+    g2.moveTo(0, s * 0.8);
+    g2.quadraticCurveTo(s * 0.08, 0, 0, -s * 0.85);
+    g2.stroke();
+    return cv;
+  });
+
   const drawPetal = (p) => {
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    // tumbling: squash one axis to fake a 3D flip
-    ctx.scale(1, 0.35 + Math.abs(Math.cos(p.flip)) * 0.65);
-    const s = p.size;
-    const g = ctx.createRadialGradient(0, s * 0.6, 0, 0, 0, s * 1.2);
-    g.addColorStop(0, p.c[0]);
-    g.addColorStop(1, p.c[1]);
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(0, s * 0.9);
-    ctx.bezierCurveTo(-s * 0.85, s * 0.5, -s * 0.9, -s * 0.7, 0, -s);
-    ctx.bezierCurveTo(s * 0.9, -s * 0.7, s * 0.85, s * 0.5, 0, s * 0.9);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(196,134,10,0.45)';
-    ctx.lineWidth = 0.6;
-    ctx.beginPath();
-    ctx.moveTo(0, s * 0.8);
-    ctx.quadraticCurveTo(s * 0.08, 0, 0, -s * 0.85);
-    ctx.stroke();
-    ctx.restore();
+    const k = (p.size * 2.4) / SPRITE;
+    const sy = 0.35 + Math.abs(Math.cos(p.flip)) * 0.65; // tumbling: squash to fake a 3D flip
+    const cos = Math.cos(p.rot), sin = Math.sin(p.rot);
+    ctx.setTransform(dpr * cos * k, dpr * sin * k, -dpr * sin * k * sy, dpr * cos * k * sy, dpr * p.x, dpr * p.y);
+    ctx.drawImage(p.sprite, -SPRITE / 2, -SPRITE / 2);
   };
 
   const tick = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    ctx.clearRect(0, 0, w, h);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const p of petals) {
       p.phase += p.freq * dt;
       p.y += p.vy * dt;
