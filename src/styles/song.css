@@ -1,0 +1,85 @@
+/* ───────── HOME · "our song" record-player card ───────── */
+.our-song {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding: clamp(1.5rem, 5vw, 3rem) 1rem 0;
+}
+.song-card {
+  position: relative;
+  width: min(92vw, 420px);
+  padding: 1.1rem 1.1rem 1rem;
+  text-align: center;
+  background:
+    var(--fibres) 0 0 / 240px,
+    linear-gradient(180deg, #8A5A2B, #6E4520);
+  border-radius: 18px;
+  box-shadow: inset 0 2px 0 rgba(255, 230, 170, 0.35), 0 16px 26px rgba(90, 50, 0, 0.3);
+  transform: rotate(-1deg);
+}
+.song-card::before {
+  /* the turntable's cream label plate */
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(255, 236, 190, 0.45);
+  pointer-events: none;
+}
+.song-card .kicker { color: #FFE9B0; font-size: 1.2rem; margin: 0; }
+.song-card .kicker::before, .song-card .kicker::after { background: #FFE9B0; }
+.song-title { font-size: clamp(2.4rem, 9vw, 3.2rem); margin: 0.1rem 0 0; color: #FFF4D2; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.song-artist { margin: 0 0 0.7rem; color: #FFE2A0; font-size: 1rem; }
+.song-frame {
+  position: relative;
+  width: 100%;
+  min-width: 200px;
+  height: clamp(200px, 56vw, 236px); /* YouTube asks for a visible player of at least 200×200 */
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1E1208;
+  box-shadow: 0 0 0 3px #C9971C, 0 0 0 5px #3A2210;
+}
+.song-player, .song-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.song-note { margin: 0.6rem 0 0; color: #FFE9B0; font-size: 1.15rem; }
+
+/* ───── floating vinyl button (Home only) ───── */
+.song-fab {
+  position: fixed;
+  z-index: 51;
+  left: 12px;
+  bottom: calc(var(--tabbar-h) + var(--safe-b) + 14px);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-paper);
+}
+@media (min-width: 768px) { .song-fab { left: 20px; bottom: 20px; } }
+.song-fab.is-away, body.intro-active .song-fab { opacity: 0; pointer-events: none; transform: translateY(12px); }
+.song-fab-disc {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  filter: drop-shadow(0 4px 6px rgba(60, 30, 0, 0.35));
+  will-change: transform;
+}
+.song-fab-disc svg { width: 100%; height: 100%; display: block; }
+.song-fab.is-playing .song-fab-disc { animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.song-fab-label {
+  font-size: 1.2rem;
+  color: var(--ink);
+  background: #FFF6DA;
+  border-radius: 999px;
+  padding: 0 0.7rem;
+  box-shadow: 0 2px 4px rgba(90, 50, 0, 0.2);
+}
+.song-fab-label:empty { display: none; }
+.song-fab.is-blocked .song-fab-disc { animation: song-pulse 1.4s ease-in-out infinite; }
+@keyframes song-pulse { 50% { transform: scale(1.12); } }

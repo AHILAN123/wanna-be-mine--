@@ -20,7 +20,7 @@ export function skipIntro() {
  * Wires up the gift box that is already on screen. Resolves once it has been opened
  * and faded away; `ready` must resolve before the box disappears (the site is built meanwhile).
  */
-export function runIntro(content, ready = Promise.resolve()) {
+export function runIntro(content, ready = Promise.resolve(), { onOpen } = {}) {
   const host = document.getElementById('intro');
   const btn = host.querySelector('.gift-btn');
   document.body.classList.add('intro-active');
@@ -44,6 +44,7 @@ export function runIntro(content, ready = Promise.resolve()) {
     };
     btn.addEventListener('click', () => {
       btn.disabled = true;
+      onOpen?.(); // e.g. start the song — must happen inside this tap for phones to allow sound
       // must start inside the tap so phones allow sound; timed to land with the lid popping
       playBoom(reducedMotion() ? 0 : 0.14);
       if (reducedMotion()) {

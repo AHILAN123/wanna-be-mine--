@@ -11,13 +11,18 @@ import { buildNav } from './js/nav.js';
 import { createRouter } from './js/router.js';
 import { initBirthday } from './js/bday.js';
 import { needsIntro, runIntro, skipIntro } from './js/intro.js';
+import { initSong } from './js/music.js';
 
 const SHOT = new URLSearchParams(location.search).has('shot'); // ?shot: no entrance animations (design screenshots)
 
 /* ───────── 0 · the gift box is already on screen (plain HTML) — wire it up first ───────── */
 let markBooted;
 const booted = new Promise((r) => (markBooted = r));
-const introDone = needsIntro() ? runIntro(content, booted) : (skipIntro(), Promise.resolve());
+let song = null;
+let giftOpenedEarly = false;
+const introDone = needsIntro()
+  ? runIntro(content, booted, { onOpen: () => (song ? song.startFromGift() : (giftOpenedEarly = true)) })
+  : (skipIntro(), Promise.resolve());
 // build the rest in small steps, letting the browser breathe (and answer taps) in between
 const breathe = () => (globalThis.scheduler?.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
 
@@ -74,6 +79,14 @@ async function boot() {
   await breathe();
   /* ───────── Home: birthday hero + counters ───────── */
   bday = initBirthday(content);
+  if (!SHOT) {
+    song = initSong(content);
+    if (song) {
+      if (giftOpenedEarly) song.startFromGift();
+      // load the YouTube player while she is still looking at the gift box
+      setTimeout(() => song.preload(), 300);
+    }
+  }
   initCounters(content);
 
   /* ───────── Our Places: cards now, Leaflet only when the page opens ───────── */
@@ -208,7 +221,7 @@ async function boot() {
   router = createRouter({
     routes,
     fallback: 'home',
-    onLeave: (_from, to) => nav.setActive(to), // move the ring the moment a tab is tapped
+    onLeave: (_from, to) => { nav.setActive(to); song?.setRoute(to); }, // ring moves the moment a tab is tapped
     onEnter: (route) => {
       setup[route]?.();
       nav.setActive(route);

@@ -20,6 +20,18 @@
     "scrollHint": "scroll"
   },
 
+  "song": {
+    "kicker": "our song",
+    "title": "Be My Baby",
+    "artist": "The Ronettes",
+    "youtubeId": "jSPpbOGnFgk",
+    "fallbackIds": ["QBDem6bffyo"],
+    "start": 0,
+    "playSeconds": 35,
+    "note": "press play anytime ♪",
+    "tapToPlay": "tap to play our song ♪"
+  },
+
   "intro": {
     "tag": "for you",
     "line": "a little something for you…",
