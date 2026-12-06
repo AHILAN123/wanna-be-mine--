@@ -93,12 +93,14 @@ export function createRouter({ routes, fallback = 'home', onLeave, onEnter, onSh
   };
 
   return {
-    start({ instant = true } = {}) {
-      const r = parse(routes);
-      if (!r) history.replaceState(null, '', `${location.pathname}${location.search}#/${fallback}`);
+    /** startAt: a route every page load begins on (e.g. 'home'), whatever the address says. */
+    start({ instant = true, startAt = null } = {}) {
+      const asked = parse(routes);
+      const r = startAt || asked || fallback;
+      if (asked !== r) history.replaceState(null, '', `${location.pathname}${location.search}#/${r}`);
       window.addEventListener('hashchange', sync);
-      go(r || fallback, { instant });
-      return r || fallback;
+      go(r, { instant });
+      return r;
     },
     get current() {
       return current;

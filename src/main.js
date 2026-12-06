@@ -198,7 +198,9 @@ const router = createRouter({
   },
 });
 
-const first = router.start({ instant: true });
+// every load / reload starts on Home (tabs, Back and Forward still work after that).
+// ?shot keeps the requested page so design screenshots can target any page.
+const first = router.start({ instant: true, startAt: SHOT ? null : 'home' });
 nav.setActive(first);
 
 const reveal = () => {
