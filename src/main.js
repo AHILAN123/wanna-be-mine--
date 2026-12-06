@@ -107,7 +107,9 @@ async function boot() {
       const dt = new Date(String(d).length <= 10 ? `${d}T12:00:00+05:30` : d);
       return isNaN(dt) ? d : new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' }).format(dt);
     };
-    (content.places.items || []).forEach((p, i) => {
+    // cards always in date order (same order as the dotted route on the map)
+    const byDate = (content.places.items || []).map((p, i) => ({ p, i })).sort((a, b) => String(a.p.date).localeCompare(String(b.p.date)));
+    byDate.forEach(({ p, i }) => {
       const c = el('button', 'place-card');
       c.type = 'button';
       c.setAttribute('role', 'listitem');
