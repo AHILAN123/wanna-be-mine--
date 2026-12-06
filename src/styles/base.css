@@ -1,0 +1,282 @@
+/* ───────── page: late-afternoon amaltas light on paper ───────── */
+:root {
+  --ink: #3A2210;
+  --ink-soft: #5E3B1C;
+  --paper: #FBF0D2;
+  --cream: #FFF9E6;
+  --gold: #E3A50B;
+  --gold-deep: #C4860A;
+  --leaf: #7DB343;
+  --leaf-deep: #3F7A2A;
+  --script: "Great Vibes", "Snell Roundhand", cursive;
+  --hand: "Caveat", "Bradley Hand", cursive;
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0 0.06 0 0 0 1.1 -0.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.38 0 0 0 0 0.12 0 0 0 0.9 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.16rem);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-color: #FFDF5E;
+  background-image:
+    radial-gradient(110% 55% at 20% 0%, rgba(255, 251, 214, 0.9) 0%, rgba(255, 245, 180, 0) 60%),
+    radial-gradient(70% 40% at 100% 22%, rgba(255, 196, 90, 0.45) 0%, rgba(255, 196, 90, 0) 70%),
+    radial-gradient(80% 40% at 0% 58%, rgba(255, 236, 150, 0.55) 0%, rgba(255, 236, 150, 0) 70%),
+    linear-gradient(180deg, #FFF1A6 0%, #FFE36E 14%, #FFD94F 36%, #FCCB3E 60%, #F6BC36 82%, #EFAE33 100%);
+}
+
+/* paper grain + fibres, fixed so it never repaints while scrolling */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 220px 220px;
+  opacity: 0.32;
+}
+
+/* soft light leaks drifting across the page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: 59;
+  pointer-events: none;
+  background:
+    radial-gradient(28% 22% at 92% 8%, rgba(255, 255, 240, 0.55), transparent 70%),
+    radial-gradient(30% 30% at 4% 62%, rgba(255, 170, 60, 0.22), transparent 70%),
+    radial-gradient(25% 18% at 80% 92%, rgba(255, 250, 225, 0.35), transparent 70%);
+  animation: leak 26s ease-in-out infinite alternate;
+}
+
+@keyframes leak {
+  to { transform: translate3d(-3%, 2%, 0) scale(1.05); }
+}
+
+::selection { background: #FFD21F; color: var(--ink); }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2.5px dashed var(--ink-soft);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.script { font-family: var(--script); font-weight: 400; line-height: 1; }
+.hand { font-family: var(--hand); }
+.serif-i { font-family: var(--serif); font-style: italic; }
+
+/* petals canvas */
+#petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+}
+
+main { position: relative; z-index: 1; }
+
+/* ───────── chapters ───────── */
+.chapter {
+  position: relative;
+  padding: clamp(4.5rem, 10vw, 8rem) clamp(1.1rem, 5vw, 4rem);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.chapter-head {
+  position: relative;
+  text-align: center;
+  margin: 0 auto clamp(2rem, 5vw, 3.5rem);
+  max-width: 40rem;
+}
+
+.kicker {
+  font-size: 1.35rem;
+  color: var(--ink-soft);
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.02em;
+  transform: rotate(-2deg);
+}
+.kicker::before, .kicker::after {
+  content: "";
+  display: inline-block;
+  width: 2.2rem;
+  height: 2px;
+  margin: 0 0.6rem;
+  vertical-align: middle;
+  background: currentColor;
+  border-radius: 2px;
+  opacity: 0.55;
+  transform: rotate(3deg);
+}
+
+.chapter-title {
+  font-size: clamp(3.1rem, 11vw, 5.8rem);
+  color: var(--ink);
+  margin: 0;
+  padding: 0.15em 0 0.12em;
+  text-shadow: 0 2px 0 rgba(255, 246, 200, 0.6);
+  position: relative;
+  display: inline-block;
+}
+.chapter-title .underline {
+  position: absolute;
+  left: 4%;
+  right: 0;
+  bottom: -0.05em;
+  width: 96%;
+  height: 0.28em;
+}
+
+.intro, .since {
+  margin: 0.8rem auto 0;
+  color: var(--ink-soft);
+  font-size: 1.12rem;
+}
+
+/* ───────── doodles & annotations ───────── */
+.doodle {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.doodle-wrap { display: inline-block; pointer-events: none; }
+
+.annot {
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ───────── watercolour washes ───────── */
+.wash {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.chapter > .wash { inset: 2% -6% 2% -6%; }
+@media (min-width: 900px) { .chapter > .wash { inset: 4% 2%; } }
+.wash svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* ───────── corner sprigs ───────── */
+.sprig {
+  position: absolute;
+  width: clamp(130px, 26vw, 240px);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.sprig-flip { transform: scaleX(-1); }
+
+/* ───────── photo slots ───────── */
+.photo-slot {
+  position: relative;
+  overflow: hidden;
+  background: #F6E7BF;
+}
+.photo-slot .ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(80% 70% at 50% 45%, #FFF6D8 0%, #F6E2AE 100%);
+}
+.photo-slot .ph svg { position: absolute; inset: 8%; width: 84%; height: 84%; overflow: visible; }
+.ph-l1, .ph-l2, .ph-l3 { fill: none; stroke: #8A6233; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ph-l1 { stroke-width: 2; }
+.ph-l2 { stroke-width: 1.2; opacity: 0.55; }
+.ph-l3 { stroke-width: 1.6; opacity: 0.45; }
+.ph-text {
+  position: relative;
+  font-family: var(--hand);
+  font-size: clamp(1.15rem, 4.4vw, 1.5rem);
+  color: #6E4720;
+  transform: rotate(-4deg);
+  text-align: center;
+  padding: 0 1rem;
+  margin-top: 28%;
+}
+.ph-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-paper);
+}
+.photo-slot.is-loaded .ph-img { opacity: 1; }
+.photo-slot.is-loaded .ph { visibility: hidden; }
+
+/* ───────── washi tape ───────── */
+.washi {
+  position: absolute;
+  width: 96px;
+  height: 28px;
+  z-index: 5;
+  opacity: 0.86;
+  pointer-events: none;
+  clip-path: polygon(0% 8%, 4% 0%, 8% 10%, 12% 0%, 16% 8%, 20% 0, 80% 0, 84% 9%, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 84% 91%, 80% 100%, 20% 100%, 16% 92%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+  box-shadow: 0 1px 2px rgba(60, 30, 0, 0.12);
+}
+.washi-gold {
+  background: repeating-linear-gradient(-45deg, rgba(255, 214, 70, 0.92) 0 7px, rgba(255, 238, 160, 0.92) 7px 14px);
+}
+.washi-leaf {
+  background:
+    radial-gradient(circle at 6px 6px, rgba(255, 255, 230, 0.8) 2px, transparent 2.5px) 0 0 / 12px 12px,
+    rgba(125, 179, 67, 0.78);
+}
+.washi-cream {
+  background:
+    repeating-linear-gradient(90deg, rgba(196, 134, 10, 0.35) 0 2px, transparent 2px 10px),
+    rgba(255, 249, 230, 0.9);
+}
+.washi-honey {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55) 1.5px, transparent 2px) 0 0 / 9px 9px,
+    rgba(236, 164, 52, 0.82);
+}
+
+/* ───────── reveal defaults (GSAP drives these when motion is allowed) ───────── */
+.reveal { will-change: transform, opacity; }
+
+/* ───────── reduced motion ───────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body::after { animation: none; }
+  #petals { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "_readme": "Everything on the site comes from this file. Search for TODO to find what still needs filling in. Dates use the format 2024-02-14T19:30:00+05:30 (the +05:30 means IST). Photo paths are relative to public/, e.g. photos/hero/us.jpg lives at public/photos/hero/us.jpg.",
+
+  "meta": {
+    "title": "for you, always ♡",
+    "description": "a little storybook of us"
+  },
+
+  "names": {
+    "her": "Her Name",
+    "me": "My Name",
+    "_todo": "TODO: replace 'Her Name' and 'My Name' with your real names"
+  },
+
+  "hero": {
+    "kicker": "a little storybook of us",
+    "photo": "photos/hero/us.jpg",
+    "photoAlt": "the two of us",
+    "polaroidCaption": "us, obviously ♡",
+    "annotation": "my favourite view",
+    "scrollHint": "turn the page, my love"
+  },
+
+  "together": {
+    "chapter": "chapter one",
+    "title": "Since the day it all began",
+    "start": "2024-02-14T19:30:00+05:30",
+    "_todo": "TODO: set 'start' to the date & time you got together (IST, keep +05:30)",
+    "note": "and counting, every single second",
+    "countdown": {
+      "date": "2027-02-14T19:30:00+05:30",
+      "label": "until our next date",
+      "doneLabel": "it's today! ♡",
+      "_todo": "TODO: set countdown 'date' (IST) and its 'label' to your next plan"
+    }
+  },
+
+  "places": {
+    "chapter": "chapter two",
+    "title": "Our Places",
+    "intro": "every pin is a little piece of us",
+    "annotation": "tap a pin ↓",
+    "center": [22.5, 79.0],
+    "zoom": 5,
+    "items": [
+      {
+        "id": "first-date",
+        "title": "First Date",
+        "date": "2024-02-14",
+        "lat": 28.6129,
+        "lng": 77.2295,
+        "memory": "TODO: write a little memory of this place. What you wore, what you ate, what you laughed about.",
+        "photo": "photos/places/first-date.jpg",
+        "_todo": "TODO: replace lat/lng with the real spot (open the site with ?pinmode=1 and click the map to copy coordinates). Add more places by copying this block; use photos/places/place-2.jpg, place-3.jpg ..."
+      }
+    ]
+  },
+
+  "reasons": {
+    "chapter": "chapter three",
+    "title": "Reasons I Love You",
+    "intro": "a whole jar of them, and I'm still counting",
+    "tapHint": "tap the jar",
+    "jarLabel": "reasons I love you",
+    "allReadText": "that's every note in the jar… for now. tap to start again ♡",
+    "items": [
+      "TODO: reason #1 (something only you would notice about her)",
+      "TODO: reason #2 (the way she laughs at…)",
+      "TODO: reason #3 (a tiny habit of hers you adore)",
+      "TODO: reason #4 (how she makes you feel)",
+      "TODO: reason #5 (a memory that made you fall harder)",
+      "TODO: reason #6 (something she taught you)",
+      "TODO: reason #7 (her silliest quality)",
+      "TODO: reason #8 (what you love about her mind)",
+      "TODO: reason #9 (something about her kindness)",
+      "TODO: reason #10 (the reason that's hardest to put into words)",
+      "TODO: reason #11",
+      "TODO: reason #12"
+    ]
+  },
+
+  "letters": {
+    "chapter": "chapter four",
+    "title": "Open When…",
+    "intro": "for whenever you need me and I'm not right there",
+    "items": [
+      {
+        "label": "open when you're sad",
+        "title": "My love,",
+        "body": "TODO: write this letter. Line breaks you add here (\\n) show up as new lines.\n\nTake your time with it.",
+        "signoff": "always yours"
+      },
+      {
+        "label": "open when you miss me",
+        "title": "Hey you,",
+        "body": "TODO: write this letter.",
+        "signoff": "missing you too"
+      },
+      {
+        "label": "open when you can't sleep",
+        "title": "Sleepyhead,",
+        "body": "TODO: write this letter.",
+        "signoff": "goodnight ♡"
+      },
+      {
+        "label": "open when you need a laugh",
+        "title": "Okay listen,",
+        "body": "TODO: write this letter.",
+        "signoff": "your favourite idiot"
+      }
+    ]
+  },
+
+  "footer": {
+    "kicker": "the last page (for now)",
+    "message": "TODO: your handwritten note to her. This is the last thing she reads, so make it count.",
+    "signature": "yours, always",
+    "madeWith": "made by hand, with love and a lot of amaltas"
+  }
+}

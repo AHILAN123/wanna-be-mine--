@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+# reference images are for design only — never deployed or committed
+reference/
+# screenshots taken while designing
+screenshots/

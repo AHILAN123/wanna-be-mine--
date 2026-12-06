@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./hero.css";
+@import "./counters.css";
+@import "./map.css";
+@import "./jar.css";
+@import "./letters.css";
+@import "./footer.css";
+
+@theme {
+  --color-*: initial;
+  --color-butter: #FFF3B0;
+  --color-sun: #FFE36B;
+  --color-amaltas: #FFD21F;
+  --color-honey: #F2B93A;
+  --color-gold: #E3A50B;
+  --color-gold-deep: #C4860A;
+  --color-amber: #9C5B0B;
+  --color-cream: #FFF9E6;
+  --color-paper: #FBF0D2;
+  --color-ink: #3A2210;
+  --color-ink-soft: #5E3B1C;
+  --color-leaf: #7DB343;
+  --color-leaf-deep: #3F7A2A;
+  --color-white: #fff;
+  --color-transparent: transparent;
+
+  --font-script: "Great Vibes", "Snell Roundhand", cursive;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+}
