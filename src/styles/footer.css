@@ -1,10 +1,9 @@
 /* ───────── LAST PAGE ───────── */
 .last-page {
   position: relative;
-  padding: clamp(6rem, 14vw, 9rem) 1.2rem 3rem;
+  padding: 2.4rem 0 1rem;
   display: grid;
   justify-items: center;
-  overflow: hidden;
 }
 
 .drift-stage {
@@ -12,6 +11,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 2;
+  overflow: hidden;
 }
 .drift-flower {
   position: absolute;
@@ -80,4 +80,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .drift-flower { animation: none; top: 2rem; transform: rotate(20deg); }
+}
+
+.note-card-wrap { position: relative; }
+.gift-bow {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: -38px;
+  width: 116px;
+  transform: translateX(-50%) rotate(-3deg);
+  filter: drop-shadow(0 4px 4px rgba(90, 50, 0, 0.25));
+  pointer-events: none;
 }
