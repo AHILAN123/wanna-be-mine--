@@ -1,0 +1,83 @@
+/* ───────── LAST PAGE ───────── */
+.last-page {
+  position: relative;
+  padding: clamp(6rem, 14vw, 9rem) 1.2rem 3rem;
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+}
+
+.drift-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.drift-flower {
+  position: absolute;
+  top: -60px;
+  left: 12%;
+  width: 46px;
+  height: 46px;
+  animation: drift 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.drift-flower svg { width: 100%; height: 100%; overflow: visible; }
+@keyframes drift {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  6%   { opacity: 1; }
+  25%  { transform: translate(-70px, 25vh) rotate(80deg); }
+  50%  { transform: translate(40px, 50vh) rotate(170deg); }
+  75%  { transform: translate(-50px, 75vh) rotate(250deg); }
+  92%  { opacity: 1; }
+  100% { transform: translate(10px, 98vh) rotate(330deg); opacity: 0; }
+}
+
+.note-card {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 560px);
+  padding: clamp(2.4rem, 7vw, 3.4rem) clamp(1.6rem, 6vw, 3rem) clamp(2rem, 6vw, 2.8rem);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 33px, rgba(150, 95, 20, 0.15) 33px 34px),
+    #FFF8DF;
+  transform: rotate(-1.4deg);
+  text-align: left;
+}
+.note-card-wrap {
+  filter: drop-shadow(0 20px 24px rgba(110, 60, 0, 0.26)) drop-shadow(0 2px 3px rgba(110, 60, 0, 0.18));
+}
+.note-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--fibres), var(--grain);
+  background-size: 280px, 200px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.note-card .kicker { text-align: center; transform: rotate(-1deg); }
+.note-message {
+  position: relative;
+  font-size: clamp(1.55rem, 5.4vw, 1.9rem);
+  line-height: 34px;
+  margin: 1.2rem 0 1.4rem;
+  color: var(--ink);
+}
+.note-sign { position: relative; text-align: right; font-size: 1.5rem; margin: 0; line-height: 1.2; color: var(--ink-soft); }
+.note-name { font-size: 3rem; color: var(--ink); display: inline-block; margin-top: 0.4rem; transform: rotate(-4deg); }
+
+.made-with {
+  position: relative;
+  z-index: 1;
+  margin: 3rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.made-with .doodle-wrap { width: 18px; height: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-flower { animation: none; top: 2rem; transform: rotate(20deg); }
+}
