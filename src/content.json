@@ -144,16 +144,27 @@
     "chapter": "a little album",
     "title": "Gallery",
     "intro": "the moments I keep replaying",
-    "_todo": "TODO: drop photos into public/photos/gallery/ (1.jpg, 2.jpg …) and write a caption for each. Add or remove entries freely.",
-    "items": [
-      { "photo": "photos/hero/us.jpg", "caption": "us, obviously ♡" },
+
+    "photosKicker": "photos",
+    "photosTitle": "Little Snapshots",
+    "_todo_photos": "TODO: write a caption for each photo. Photos live in public/photos/gallery/ (1.jpg … 5.jpg). Add more by adding entries.",
+    "photos": [
       { "photo": "photos/gallery/1.jpg", "caption": "TODO: caption" },
       { "photo": "photos/gallery/2.jpg", "caption": "TODO: caption" },
       { "photo": "photos/gallery/3.jpg", "caption": "TODO: caption" },
       { "photo": "photos/gallery/4.jpg", "caption": "TODO: caption" },
-      { "photo": "photos/gallery/5.jpg", "caption": "TODO: caption" },
-      { "photo": "photos/gallery/6.jpg", "caption": "TODO: caption" },
-      { "photo": "photos/gallery/7.jpg", "caption": "TODO: caption" }
+      { "photo": "photos/gallery/5.jpg", "caption": "TODO: caption" }
+    ],
+
+    "videosKicker": "videos",
+    "videosTitle": "Moving Moments",
+    "videosIntro": "press play ♡",
+    "_todo_videos": "TODO: put 4 videos in public/videos/ named 1.mp4, 2.mp4, 3.mp4, 4.mp4 (MP4, under ~25 MB each) and caption them. 'poster' is optional: a still image shown before play, e.g. videos/1.jpg.",
+    "videos": [
+      { "src": "videos/1.mp4", "poster": "", "caption": "TODO: caption" },
+      { "src": "videos/2.mp4", "poster": "", "caption": "TODO: caption" },
+      { "src": "videos/3.mp4", "poster": "", "caption": "TODO: caption" },
+      { "src": "videos/4.mp4", "poster": "", "caption": "TODO: caption" }
     ]
   },
 

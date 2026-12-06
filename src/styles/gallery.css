@@ -1,13 +1,29 @@
 /* ───────── GALLERY · a scrapbook wall ───────── */
-.gallery-wall {
+.gallery-wall { max-width: 1080px; margin: 0 auto; }
+
+/* section headings inside the page: "Little Snapshots", "Moving Moments" */
+.g-section { position: relative; }
+.g-section + .g-section { margin-top: clamp(2.6rem, 7vw, 4.4rem); }
+.g-section-head { text-align: center; margin: 0 auto clamp(1.2rem, 3vw, 2rem); }
+.g-section-head .kicker { font-size: 1.25rem; }
+.g-sub {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0.12em 0.1em 0.14em;
+  font-size: clamp(2.4rem, 8.4vw, 3.8rem);
+  color: var(--ink);
+  text-shadow: 0 2px 0 rgba(255, 246, 200, 0.6);
+}
+.g-sub .underline { position: absolute; left: 6%; bottom: -0.04em; width: 88%; height: 0.26em; }
+.g-section-head .intro { margin-top: 0.4rem; }
+
+.g-wall {
   columns: 2;
   column-gap: clamp(0.9rem, 3vw, 1.6rem);
-  max-width: 1080px;
-  margin: 0 auto;
-  padding-top: 0.6rem;
+  padding-top: 0.4rem;
 }
-@media (min-width: 768px) { .gallery-wall { columns: 3; } }
-@media (min-width: 1100px) { .gallery-wall { columns: 4; } }
+@media (min-width: 768px) { .g-wall { columns: 3; } }
 
 .g-item { break-inside: avoid; margin: 0 0 clamp(1.4rem, 4vw, 2rem); padding-top: 12px; }
 .g-polaroid {
@@ -57,3 +73,62 @@
   cursor: pointer;
   box-shadow: 0 2px 0 rgba(94, 59, 28, 0.35);
 }
+
+/* ───── videos: little film-strip frames ───── */
+.g-reel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.6rem, 4vw, 2.4rem) clamp(0.9rem, 3vw, 1.6rem);
+  align-items: start;
+  padding-top: 0.6rem;
+}
+@media (min-width: 1000px) { .g-reel { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.g-film {
+  position: relative;
+  margin: 0;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.4s var(--ease-paper);
+}
+.g-film:hover, .g-film:focus-within { transform: rotate(0deg) translateY(-4px); }
+.g-film .washi { top: -12px; left: 50%; width: 70px; height: 22px; transform: translateX(-50%) rotate(3deg); z-index: 4; }
+.g-film-frame {
+  /* dark film with sprocket holes top & bottom */
+  padding: 16px 7px;
+  background:
+    radial-gradient(circle at 50% 50%, #FFF3CF 2.2px, transparent 2.8px) 0 3px / 13px 10px repeat-x,
+    radial-gradient(circle at 50% 50%, #FFF3CF 2.2px, transparent 2.8px) 0 calc(100% - 3px) / 13px 10px repeat-x,
+    #3A2210;
+  border-radius: 4px;
+  box-shadow: 0 14px 20px rgba(90, 50, 0, 0.28), 0 2px 3px rgba(90, 50, 0, 0.2);
+}
+.g-film-screen {
+  position: relative;
+  overflow: hidden;
+  background: #1E1208;
+  border-radius: 2px;
+}
+.g-film-screen .ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  background: radial-gradient(80% 70% at 50% 45%, #FFF6D8 0%, #F6E2AE 100%);
+  text-align: center;
+}
+.g-film-screen .ph-play {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid #8A6233;
+  color: #8A6233;
+  font-size: 1.1rem;
+  padding-left: 4px;
+}
+.g-film-screen .ph-text { margin: 0; font-size: clamp(1.05rem, 3.6vw, 1.3rem); }
+.g-film-screen.is-loaded .ph { display: none; }
+.g-video { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; background: #1E1208; }
+.g-film .g-caption { padding: 0.55rem 0.2rem 0; }
